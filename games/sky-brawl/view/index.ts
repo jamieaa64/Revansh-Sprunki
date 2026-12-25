@@ -86,6 +86,9 @@ class RoofView implements View<State> {
       buildTown(ROOFS[i % ROOFS.length] as Roof, hour, i % ROOFS.length, this.weather, this.text),
     );
     this.people = ctx.seats.map(({ id }) => buildPerson(id));
+    this.people.forEach((person, i) => {
+      ctx.dress?.(ctx.seats[i]!.id, person.body, { height: 2.18, y: 0.22, hide: [person.coat] });
+    });
     this.poses = ctx.seats.map(() => ({ yaw: 0, arm: -1, open: 0, squash: 1, stride: 0, puff: 0 }));
     this.chips = new Chips(low ? 60 : 160);
     this.puffs = new Puffs(low ? 40 : 90);

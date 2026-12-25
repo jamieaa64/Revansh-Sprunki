@@ -21,6 +21,7 @@ import { merge, outline, tint } from "./shapes.ts";
 export interface Person {
   group: Group;
   /** Turns, leans and squashes. The feet are at y = 0. */
+  coat: Mesh;
   body: Group;
   boots: [Mesh, Mesh];
   /** Turns around the hand. The umbrella points along +x. */
@@ -114,7 +115,7 @@ export function buildPerson(seat: number): Person {
     new MeshBasicMaterial({ vertexColors: true, depthTest: false }),
   );
   marker.renderOrder = 10;
-  return { group, body, boots, arm, closed, open, marker };
+  return { group, coat: coatMesh, body, boots, arm, closed, open, marker };
 }
 
 /** Eight panels with a curved hem. The top points along +x. */

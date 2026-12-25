@@ -19,6 +19,7 @@ import { merge, outline, tint } from "./shapes.ts";
 
 export interface FigureModel {
   group: Group;
+  figure: Mesh;
   /** Leans and wobbles. */
   body: Group;
   marker: Group | null;
@@ -33,6 +34,8 @@ export function buildFigure(seat: number | null, team: Team): FigureModel {
   const parts = [
     tint(new CylinderGeometry(1.02, 1.1, 0.36, 36), foot, 0, 0.18, 0),
     tint(new TorusGeometry(1.0, 0.07, 8, 36).rotateX(Math.PI / 2), BRASS, 0, 0.37, 0),
+  ];
+  const figure = [
     tint(
       new LatheGeometry(
         [
@@ -53,15 +56,15 @@ export function buildFigure(seat: number | null, team: Team): FigureModel {
     ...(seat === null ? key() : []),
   ];
   const mesh = new Mesh(
-    merge(parts),
+    merge(figure),
     new MeshStandardMaterial({ vertexColors: true, roughness: 0.28, metalness: 0.02 }),
   );
   mesh.castShadow = true;
   const body = new Group();
-  body.add(mesh);
+  body.add(mesh, new Mesh(merge(parts), mesh.material));
   const group = new Group();
   group.add(body);
-  return { group, body, marker: seat === null ? null : buildMarker(seat) };
+  return { group, body, figure: mesh, marker: seat === null ? null : buildMarker(seat) };
 }
 
 function owl(paint: string): BufferGeometry[] {

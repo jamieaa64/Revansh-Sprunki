@@ -196,6 +196,7 @@ export class Wool {
 
 export class Sock {
   readonly group = new Group();
+  readonly costume = new Group();
   readonly marker = new Group();
   private readonly cloth: MeshLambertMaterial;
   private readonly open: Mesh;
@@ -226,7 +227,8 @@ export class Sock {
     body.castShadow = body.receiveShadow = shadows;
     this.open = new Mesh(wool.open, wool.eyes);
     this.cross = new Mesh(wool.cross, wool.eyes);
-    this.group.add(body, this.open, this.cross);
+    this.costume.add(body, this.open, this.cross);
+    this.group.add(this.costume);
     this.group.rotation.order = "ZXY";
 
     const { color, ink, shape } = seatLook(seat);

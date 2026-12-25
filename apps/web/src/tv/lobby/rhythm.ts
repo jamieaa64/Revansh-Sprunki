@@ -10,6 +10,7 @@ const BAR = 2;
 export class Rhythm {
   /** Beats so far, with the part of the next one. Even beats are the strong ones. It never goes back. */
   beat = 0;
+  seconds: number | null = null;
   /** How lively everything is, 0 to 1. */
   energy = 0;
   private readonly known = new Map<string, Beats | null>();
@@ -53,6 +54,7 @@ export class Rhythm {
   }
 
   private listen(): { target: number | null; tempo: number; energy: number } {
+    if (this.seconds !== null) return { target: this.seconds / 0.6, tempo: 100, energy: 0.76 };
     const { place } = this.audio;
     if (!place) return { target: null, tempo: QUIET_TEMPO, energy: this.unknown() ? 0 : 0.45 };
     const { music, seconds } = place;

@@ -49,7 +49,8 @@ export class Bulb {
   private readonly glass: ShaderMaterial;
   private readonly wire: MeshBasicMaterial;
   private readonly halo: Sprite;
-  private readonly head = new Group();
+  readonly head = new Group();
+  readonly costume = new Group();
   private readonly hot: Color;
 
   constructor(seat: number, x: number, size: number, soft: Texture) {
@@ -99,7 +100,8 @@ export class Bulb {
       new SpriteMaterial({ map: soft, color: this.color, blending: AdditiveBlending, depthWrite: false }),
     );
     this.halo.position.z = -0.6;
-    this.head.add(this.halo, wire, glass);
+    this.costume.add(wire, glass);
+    this.head.add(this.halo, this.costume);
     this.head.position.y = HEAD;
     const stand = new Mesh(
       standShape(this.color),

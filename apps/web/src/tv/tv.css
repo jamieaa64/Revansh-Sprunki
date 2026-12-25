@@ -813,3 +813,105 @@ body {
   pointer-events: auto;
   color: var(--quiet);
 }
+
+/* Keep the whole playfield, including any game-specific bottom HUD, above the performers. */
+.stage.with-players > .game {
+  transform: scale(0.91);
+  transform-origin: top center;
+}
+.players-strip {
+  position: absolute;
+  bottom: 2px;
+  left: 47%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: end;
+  pointer-events: none;
+}
+.players-strip canvas {
+  position: absolute;
+  inset: 0;
+}
+.players-strip > div {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  height: 77px;
+  margin: 0 4px 4px;
+  border-bottom: 5px solid var(--seat);
+  border-radius: 18px 18px 6px 6px;
+  padding: 0 8px;
+  background: var(--ground-3);
+}
+.players-strip .has-model {
+  padding-left: 75px;
+}
+.players-strip .badge {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.players-strip strong {
+  font-size: 23px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.players-strip small {
+  position: absolute;
+  bottom: 2px;
+  right: 12px;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--seat);
+}
+.medallists {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.medallists > div {
+  justify-content: center;
+  margin-bottom: 0;
+  padding: 0;
+}
+.medallists .has-model {
+  padding: 0;
+}
+.medallists strong {
+  font-size: 29px;
+}
+.medallists small {
+  display: none;
+}
+.winner.with-podium {
+  gap: 28px;
+}
+.winner.with-podium h1 {
+  font-size: 96px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.winner.with-podium > div {
+  min-width: 0;
+}
+.winner.with-podium .winner-badge {
+  flex-shrink: 0;
+  width: 150px;
+  height: 150px;
+}
+.together.with-podium .stars {
+  width: 740px;
+}
+.together .medallists {
+  position: absolute;
+  right: 0;
+  top: 0;
+}

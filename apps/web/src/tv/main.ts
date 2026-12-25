@@ -7,6 +7,7 @@ import { h } from "../shared/dom.ts";
 import { GAMES } from "./games.ts";
 import { keepRoom, takeKeptRoom } from "./kept-room.ts";
 import { Lobby } from "./lobby/lobby.ts";
+import type { MatchCast } from "./match-cast.ts";
 import { ScreenLayer } from "./screens.ts";
 import { type Phase, Session } from "./session.ts";
 
@@ -103,6 +104,7 @@ document.addEventListener("visibilitychange", hush);
 let view: View<any> | null = null;
 let viewOf: Session["match"] = null;
 let loading = 0;
+let cast: MatchCast | null = null;
 
 async function openView(): Promise<void> {
   const match = session.match;
@@ -113,6 +115,8 @@ async function openView(): Promise<void> {
   const ticket = ++loading;
   view?.dispose();
   view = null;
+  cast?.dispose();
+  cast = null;
   gameRoot.replaceChildren();
   if (!match) return;
   try {
@@ -127,7 +131,17 @@ async function openView(): Promise<void> {
       if (!session.loadAgain()) stopGame();
       return;
     }
+    if (match.setup.seats.some((s) => session.avatarFor(s.id) !== "original")) {
+      const { MatchCast } = await import("./match-cast.ts");
+      if (ticket !== loading) return;
+      cast = new MatchCast(stage, session, audio);
+      cast.sync();
+    }
+    const players = cast;
     const made = await files.createView({
+      dress: players?.dress,
+      portrait: players?.portrait,
+      celebrate: (seats) => players?.celebrate(seats),
       root: gameRoot,
       seats: match.setup.seats,
       avatar: async (seat) => {
@@ -160,18 +174,22 @@ function stopGame(): void {
 }
 
 let heard: Phase | null = null;
+let heardPack = false;
 /** Whether this server has music between the games. Null until it has answered. */
 let hasMusic: boolean | null = null;
 
 /** Only when the phase changes: a player who gets ready must not stop the music that the game has started. */
 function changeMusic(): void {
   const { phase } = session;
-  if (phase === heard || hasMusic === null) return;
+  if ((phase === heard && heardPack === session.pack) || hasMusic === null) return;
+  heardPack = session.pack;
   heard = phase;
-  if (phase === "lobby") audio.play(hasMusic ? LOBBY_MUSIC : LOBBY_SONG);
-  else if (phase === "results") {
+  if (phase === "lobby") {
+    if (session.pack && introPlays) takeOver();
+    audio.play(session.pack ? null : hasMusic ? LOBBY_MUSIC : LOBBY_SONG);
+  } else if (phase === "results") {
     // Without it, the music of the game goes on.
-    if (hasMusic) audio.play(RESULTS_MUSIC);
+    if (hasMusic && !cast?.singing) audio.play(RESULTS_MUSIC);
   } else if (phase === "how") audio.play(null);
 }
 
@@ -182,6 +200,7 @@ session.onChange = () => {
   void openView();
   // After the game has handed over what it learned about this TV.
   lobby.update();
+  cast?.sync();
   // After the last game is gone, because it stops its own music.
   changeMusic();
 };
@@ -215,6 +234,7 @@ function frame(now: number): void {
       const events = session.events.length > 0 ? session.events : NOTHING;
       session.events = [];
       view.render(session.match.state, dt, session.phase === "playing" ? session.ahead : 0, events);
+      cast?.tick(events, dt);
     }
   } catch (error) {
     crash(error);

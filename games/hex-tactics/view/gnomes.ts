@@ -43,11 +43,11 @@ function person(color: string, y: number, size: number, coat = true): BufferGeom
   return parts;
 }
 
-function build(kind: Kind, color: string): BufferGeometry {
+function build(kind: Kind, color: string, gearOnly = false): BufferGeometry {
   switch (kind) {
     case "pot":
       return merge([
-        ...person(color, 0.14, 1, false),
+        ...(gearOnly ? [] : person(color, 0.14, 1, false)),
         tint(new CylinderGeometry(0.31, 0.21, 0.4, 16), "#c8683e", 0, 0.2, 0),
         tint(new CylinderGeometry(0.36, 0.35, 0.12, 16), "#d9794c", 0, 0.41, 0),
         tint(new CylinderGeometry(0.292, 0.262, 0.1, 16), color, 0, 0.24, 0),
@@ -56,7 +56,7 @@ function build(kind: Kind, color: string): BufferGeometry {
       ]);
     case "slinger":
       return merge([
-        ...person(color, 0, 1),
+        ...(gearOnly ? [] : person(color, 0, 1)),
         tint(new CylinderGeometry(0.032, 0.036, 0.36, 7), "#8a5a30", 0.29, 0.36, 0.1),
         tint(new CylinderGeometry(0.026, 0.03, 0.28, 7).rotateZ(-0.5), "#8a5a30", 0.355, 0.64, 0.1),
         tint(new CylinderGeometry(0.026, 0.03, 0.28, 7).rotateZ(0.5), "#8a5a30", 0.225, 0.64, 0.1),
@@ -74,7 +74,7 @@ function build(kind: Kind, color: string): BufferGeometry {
         tint(new SphereGeometry(0.034, 6, 5), "#1b1a17", side * 0.115, 0.405, 0.315),
       ];
       return merge([
-        ...person(color, 0.27, 0.78),
+        ...(gearOnly ? [] : person(color, 0.27, 0.78)),
         tint(new SphereGeometry(0.25, 14, 10).scale(1, 0.75, 1.25), skin, 0, 0.2, 0.03),
         tint(new SphereGeometry(0.2, 12, 8).scale(1, 0.6, 1.1), "#e9e0a8", 0, 0.14, 0.12),
         ...leg(-1),
@@ -83,7 +83,7 @@ function build(kind: Kind, color: string): BufferGeometry {
     }
     case "hose":
       return merge([
-        ...person(color, 0, 1),
+        ...(gearOnly ? [] : person(color, 0, 1)),
         tint(new TorusGeometry(0.17, 0.05, 7, 16), "#2c8f86", 0, 0.32, -0.2),
         tint(new TorusGeometry(0.1, 0.045, 7, 14), "#37a79c", 0, 0.32, -0.22),
         tint(new CylinderGeometry(0.045, 0.045, 0.34, 8).rotateX(Math.PI / 2), "#2c8f86", 0.24, 0.27, 0.02),
@@ -97,11 +97,14 @@ function build(kind: Kind, color: string): BufferGeometry {
 /** The models of one player, shared by all of the player's gnomes. */
 export class Wardrobe {
   readonly models: Record<Kind, BufferGeometry>;
+  readonly gear: Record<Kind, BufferGeometry>;
   constructor(seat: number) {
     const { color } = seatLook(seat);
+    this.gear = Object.fromEntries(KINDS.map((k) => [k, build(k, color, true)])) as Record<Kind, BufferGeometry>;
     this.models = Object.fromEntries(KINDS.map((k) => [k, build(k, color)])) as Record<Kind, BufferGeometry>;
   }
   dispose(): void {
+    for (const model of Object.values(this.gear)) model.dispose();
     for (const model of Object.values(this.models)) model.dispose();
   }
 }
@@ -109,6 +112,8 @@ export class Wardrobe {
 /** One gnome as drawn. The view moves it to where the match says it is. */
 export class Figure {
   readonly root = new Group();
+  readonly rider = new Group();
+  private readonly gear: Wardrobe["gear"];
   readonly body: Mesh<BufferGeometry, MeshStandardMaterial>;
   readonly at = new Vector3();
   private readonly models: Wardrobe["models"];
@@ -129,6 +134,7 @@ export class Figure {
 
   constructor(wardrobe: Wardrobe, seat: number, kind: Kind, shadows: boolean) {
     this.models = wardrobe.models;
+    this.gear = wardrobe.gear;
     this.kind = kind;
     this.body = new Mesh(this.models[kind], glazed());
     this.body.castShadow = shadows;
@@ -138,13 +144,13 @@ export class Figure {
     ring.material.vertexColors = false;
     ring.material.color.set(color);
     ring.position.y = 0.015;
+    this.body.add(this.rider);
     this.root.add(this.body, ring);
   }
 
   wear(kind: Kind): void {
     if (this.kind === kind) return;
     this.kind = kind;
-    this.body.geometry = this.models[kind];
   }
 
   face(x: number, z: number): void {
@@ -162,6 +168,8 @@ export class Figure {
     const breath = still ? 0 : Math.sin(clock * 2.6 + this.mood) * 0.018;
     const tall = 1 + breath - this.squash * 0.35 + Math.min(0.12, lift * 0.12);
     this.root.position.copy(this.at);
+    this.body.geometry = (this.rider.children.length ? this.gear : this.models)[this.kind];
+    this.rider.position.y = this.kind === "frog" ? 0.28 : this.kind === "pot" ? 0.22 : 0;
     this.body.position.y = lift;
     this.body.rotation.set(0, this.facing, still ? 0 : Math.sin(clock * 1.7 + this.mood) * 0.03);
     this.body.scale.set(1 + (1 - tall) * 0.6, tall, 1 + (1 - tall) * 0.6);

@@ -69,6 +69,7 @@ class ClubView implements View<State> {
       head.group.rotation.y = -head.group.position.x / this.camera.position.z;
       this.heads.set(id, head);
       this.scene.add(head.group);
+      ctx.dress?.(id, head.group, { height: 2.1, y: -0.34, hide: [head.tilt] });
     });
     ctx.root.append(this.hud.root);
     renderer.compile(this.scene, this.camera);

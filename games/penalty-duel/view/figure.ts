@@ -1,5 +1,5 @@
 import { clamp, lerp, mix, seatLook } from "@gamerr/kit";
-import { Color, Vector3 } from "three";
+import { Color, Group, Vector3 } from "three";
 import { body, type Player, stretch } from "../sim/index.ts";
 import { INK, PAPER } from "./ink.ts";
 import type { Parts } from "./parts.ts";
@@ -17,6 +17,7 @@ export class Figure {
   readonly shirt: Color;
   readonly seat: number;
   readonly pose = newPose();
+  readonly performer = new Group();
   private readonly shorts: Color;
   private readonly skin: Color;
   private readonly hair: Color;
@@ -143,7 +144,7 @@ export class Figure {
     const { pose, a, b, c, shirt, shorts, skin } = this;
     // Shirt and shorts.
     a.lerpVectors(pose.hip, pose.neck, 0.12);
-    parts.limb(a, pose.neck, 0.25, shirt, 0.72);
+    if (!this.performer.children.length) parts.limb(a, pose.neck, 0.25, shirt, 0.72);
     b.lerpVectors(pose.hip, pose.neck, -0.12);
     parts.limb(b, a, 0.235, shorts, 0.64);
     // Arms leave the body at the shoulders, across the line of the back.
@@ -181,6 +182,12 @@ export class Figure {
       a.copy(foot);
       a.z += 0.07 * away;
       parts.box(a, b, [0.17, 0.33, 0.15], this.boot);
+    }
+    if (this.performer.children.length) {
+      this.performer.position.copy(pose.hip);
+      this.performer.rotation.z = -Math.atan2(pose.head.x - pose.hip.x, pose.head.y - pose.hip.y);
+      this.performer.rotation.y = gloves ? 0 : Math.PI;
+      return;
     }
     parts.ball(pose.head, 0.2, skin, 1.12);
     // Four haircuts help to tell people apart.

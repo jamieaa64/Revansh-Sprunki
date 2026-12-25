@@ -26,7 +26,7 @@ import { crown, type Player, pictureSize, type State, standPrize } from "../sim/
 import { RULES } from "../sim/rules.ts";
 import type { Text } from "../text/en.ts";
 import { texts } from "../text/index.ts";
-import { buildHippo, type HippoModel } from "./hippo.ts";
+import { buildHippo, type HippoModel, pilot } from "./hippo.ts";
 import { Hud } from "./hud.ts";
 import { PAINT, softDot } from "./paint.ts";
 import { Particles } from "./particles.ts";
@@ -102,6 +102,7 @@ class BathView implements View<State> {
       this.hippos.set(id, hippo);
       this.pose.set(id, { squash: 0, spin: 0, walk: 0 });
       this.scene.add(hippo.group, hippo.marker, hippo.arrow);
+      ctx.dress?.(id, hippo.body, pilot(hippo));
     }
     this.hud = new Hud(ctx.seats, this.text);
     ctx.root.append(this.hud.root);
@@ -217,13 +218,16 @@ class BathView implements View<State> {
     body.scale.set(1 / Math.sqrt(h), h, 1 / Math.sqrt(h));
     const puff = 1 + Math.max(0, p.charge) * 0.2 + pose.squash * 0.15;
     ring.scale.set(puff, puff, puff);
+    const dressed = !model.hide.visible;
+    if (dressed) model.crown.position.set(0, 2.62, 0);
     model.crown.visible = leads;
     halo.visible = p.safe > 0 && state.phase === "open";
     halo.scale.setScalar(1 + Math.sin(t * 9) * 0.08);
 
-    marker.position.set(x, y + 3.35 + (leads ? 0.35 : 0) + this.spotlight * 0.5, z);
+    marker.position.set(x, y + 3.35 + (leads ? 0.35 : 0) + this.spotlight * 0.5, z - (dressed ? 0.85 : 0));
     marker.quaternion.copy(this.camera.quaternion);
     marker.scale.setScalar((p.mode === "wet" && state.phase !== "open" ? 0.75 : 1) + this.spotlight * 0.6);
+    if (dressed) marker.scale.setScalar(0.78 + this.spotlight * 0.16);
     arrow.visible = p.charge >= 0 && p.mode === "dry";
     if (arrow.visible) {
       arrow.position.set(x, 0, z);

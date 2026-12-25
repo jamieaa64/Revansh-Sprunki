@@ -92,6 +92,11 @@ export class Audio {
   /** 0 to 1. Raises the layers of the music. */
   intensity = 0;
 
+  /** Optional performances share the same clock, visibility pause and master mute. */
+  get musicOutput(): GainNode | undefined {
+    return this.musicBus;
+  }
+
   get running(): boolean {
     return this.ctx?.state === "running";
   }

@@ -124,6 +124,7 @@ class GardenView implements View<State> {
       figure.face(-figure.at.x, -figure.at.z + 2);
       figure.turnNow();
       this.scene.add(figure.root);
+      this.ctx.dress?.(g.seat, figure.rider, { height: 0.77 });
       return figure;
     });
     const wide = state.garden.radius + 2.2;

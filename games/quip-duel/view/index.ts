@@ -68,6 +68,7 @@ class PierView implements View<State> {
       const gull = new Gull(id, this.nest, shadowMap > 0);
       this.birds.set(id, { gull, home, way: 0, x: 0, y: 0 });
       this.scene.add(gull.group);
+      ctx.dress?.(id, gull.lift, { height: 2, hide: [gull.body, gull.head] });
       this.hud.place(id, 960 + home * 100);
     });
     ctx.root.append(this.hud.root);

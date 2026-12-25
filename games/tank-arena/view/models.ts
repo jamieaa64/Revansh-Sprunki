@@ -176,3 +176,7 @@ function outline(seat: number, size: number): ShapeGeometry {
   });
   return new ShapeGeometry(shape);
 }
+
+export function pilot() {
+  return { height: 0.93, x: -0.26, y: 0.53, turn: Math.PI / 2 };
+}

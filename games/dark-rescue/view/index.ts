@@ -86,6 +86,7 @@ class MineView implements View<State> {
       const one = new Rescuer(id, this.glow);
       this.crew.set(id, one);
       this.scene.add(one.group, one.marker);
+      ctx.dress?.(id, one.body, { height: 1.13, y: 0.2, turn: Math.PI / 2, hide: [one.figure] });
     }
     this.crewParts = new CrewParts(this.glow, [...this.crew.values()]);
     this.scene.add(this.crewParts.group);

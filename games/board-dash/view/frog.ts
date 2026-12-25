@@ -24,7 +24,7 @@ export interface Pose {
 export class Frog {
   readonly group = new Group();
   readonly marker = new Group();
-  private readonly body: Mesh;
+  readonly body: Mesh;
   private readonly tongue: Mesh;
   private squash = 0;
   private wasUp = false;

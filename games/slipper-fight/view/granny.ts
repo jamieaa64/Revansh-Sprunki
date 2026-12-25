@@ -21,6 +21,7 @@ import { slipperShape } from "./things.ts";
 export interface Granny {
   group: Group;
   /** Leans, waddles and stretches. */
+  whole: Mesh;
   body: Group;
   arm: Group;
   held: Mesh;
@@ -146,7 +147,7 @@ export function buildGranny(seat: number, team: string | null): Granny {
   back.renderOrder = 10;
   front.renderOrder = 11;
   marker.add(back, front);
-  return { group, body, arm, held, tray, crown, gold, halo, marker };
+  return { group, whole, body, arm, held, tray, crown, gold, halo, marker };
 }
 
 /** Each seat has its own head, so nobody needs the colour alone. */

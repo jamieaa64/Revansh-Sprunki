@@ -19,7 +19,7 @@ import {
 import { races, type State, trackOf } from "../sim/index.ts";
 import type { Text } from "../text/en.ts";
 import { texts } from "../text/index.ts";
-import { buildCar, type CarModel } from "./car.ts";
+import { buildCar, type CarModel, pilot } from "./car.ts";
 import { Hud } from "./hud.ts";
 import { buildLand, paperGrain } from "./land.ts";
 import { Particles } from "./particles.ts";
@@ -74,6 +74,7 @@ class RallyView implements View<State> {
       model.group.scale.setScalar(CAR_SCALE);
       this.cars.set(id, model);
       this.scene.add(model.group, model.marker);
+      ctx.dress?.(id, model.body, pilot());
     }
     this.camera.position.copy(this.home);
     this.camera.lookAt(this.look);

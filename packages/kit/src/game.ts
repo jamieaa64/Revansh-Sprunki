@@ -114,6 +114,24 @@ export interface ViewContext {
   /** Optional visual for a seat, with feet at y=0, facing +z and fitting a 1.82 unit square.
    * The view owns the returned meshes. Keep the game's own figure if unavailable. */
   avatar?(seat: number): Promise<import("three").Group | null>;
+  /** Attach a pack performer to a stable scene object, hiding the fallback only after load. */
+  dress?(
+    seat: number,
+    parent: import("three").Object3D,
+    options: {
+      height: number;
+      x?: number;
+      y?: number;
+      z?: number;
+      turn?: number;
+      perform?: boolean;
+      hide?: readonly import("three").Object3D[];
+    },
+  ): void;
+  /** Draw an animated portrait in place of an illustrated player. */
+  portrait?(seat: number, placeholder: SVGSVGElement): SVGSVGElement;
+  /** Carry the podium performance through to the results screen. */
+  celebrate?(seats: readonly number[]): void;
 }
 
 export interface View<State> {

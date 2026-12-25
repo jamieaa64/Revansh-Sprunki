@@ -114,3 +114,7 @@ function tint(geometry: BufferGeometry, color: Color, x: number, y: number, z: n
 function merge(parts: BufferGeometry[]): BufferGeometry {
   return mergeGeometries(parts) as BufferGeometry;
 }
+
+export function pilot() {
+  return { height: 1.26, x: -0.3, y: 1.72, turn: Math.PI / 2 };
+}

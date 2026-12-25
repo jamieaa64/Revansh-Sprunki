@@ -49,7 +49,8 @@ export class Mammoth {
   /** Where it looks, -1 to 1. */
   lookX = 0;
   lookY = 0;
-  private readonly body = new Group();
+  readonly body = new Group();
+  readonly costume = new Group();
   private readonly trunk: Mesh;
   private readonly charcoal: Mesh;
   private readonly pupils: Mesh;
@@ -64,7 +65,9 @@ export class Mammoth {
     this.seat = seat;
     const { color, ink, shape } = seatLook(seat);
     const skin = new MeshMatcapMaterial({ matcap, vertexColors: true });
-    this.body.add(new Mesh(mergeGeometries([...fur(seat, color, thin), ...face(color), ...hairdo(seat, color)]), skin));
+    this.costume.add(
+      new Mesh(mergeGeometries([...fur(seat, color, thin), ...face(color), ...hairdo(seat, color)]), skin),
+    );
 
     this.trunk = new Mesh(trunk(color), skin);
     this.charcoal = new Mesh(tint(new CylinderGeometry(0.05, 0.035, 0.42, 7), "#2b2320"), skin);
@@ -82,7 +85,8 @@ export class Mammoth {
       mergeGeometries([-1, 1].map((side) => tint(ball(0.14, side * 0.23, 1.06, 0.745), shade(color, 0.72)))),
       skin,
     );
-    this.body.add(this.trunk, this.charcoal, this.pupils, this.lids);
+    this.costume.add(this.trunk, this.pupils, this.lids);
+    this.body.add(this.costume, this.charcoal);
 
     // Face paint: the shape of the seat, on a disc that always contrasts with the fur.
     const outline = new Shape();
@@ -92,7 +96,7 @@ export class Mammoth {
     }
     const disc = new SphereGeometry(0.27, 24, 12).scale(1, 1, 0.25).translate(0, 1.46, 0.74);
     const sign = new ShapeGeometry(outline).scale(0.165, 0.165, 1).translate(0, 1.46, 0.815);
-    this.body.add(
+    this.costume.add(
       new Mesh(mergeGeometries([tint(disc, ink), tint(sign, color)]), new MeshBasicMaterial({ vertexColors: true })),
     );
     this.group.add(this.body);

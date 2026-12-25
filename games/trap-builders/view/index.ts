@@ -119,6 +119,7 @@ class LaundryView implements View<State> {
       const sock = new Sock(id, this.wool, this.shadows);
       this.socks.set(id, sock);
       this.scene.add(sock.group, sock.marker);
+      ctx.dress?.(id, sock.group, { height: 1.55, hide: [sock.costume] });
     }
     this.hud = new Hud(ctx.seats, this.text);
     ctx.root.append(this.hud.root);

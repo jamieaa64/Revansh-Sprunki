@@ -80,6 +80,7 @@ class PondView implements View<State> {
       this.frogs.set(id, frog);
       this.aside.set(id, { x: 0, z: 0 });
       this.scene.add(frog.group, frog.marker);
+      ctx.dress?.(id, frog.group, { height: 1, turn: Math.PI / 2, hide: [frog.body] });
     }
     this.moveCamera(0);
     this.hud = new Hud(ctx.seats, this.text);

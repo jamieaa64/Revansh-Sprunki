@@ -27,7 +27,7 @@ import { RULES } from "../sim/rules.ts";
 import type { Text } from "../text/en.ts";
 import { texts } from "../text/index.ts";
 import { Hud } from "./hud.ts";
-import { buildCrate, buildTank, CREAM, INK, merge, type TankModel, tint } from "./models.ts";
+import { buildCrate, buildTank, CREAM, INK, merge, pilot, type TankModel, tint } from "./models.ts";
 import { Bits, Copies } from "./pool.ts";
 import { buildPort } from "./port.ts";
 import { SONG } from "./song.ts";
@@ -95,6 +95,7 @@ class YardView implements View<State> {
       const model = buildTank(id, shadowMap > 0);
       this.tanks.set(id, model);
       this.scene.add(model.group, model.marker, model.cable, model.spot, model.bubble);
+      ctx.dress?.(id, model.gun, pilot());
     }
     this.crates = Array.from({ length: RULES.crates }, buildCrate);
     this.cubes = new Copies(cubeGeometry(), new MeshLambertMaterial({ vertexColors: true }), RULES.cubes + 8);

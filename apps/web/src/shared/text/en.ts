@@ -108,6 +108,10 @@ export const en = {
   start: "Start",
   /** On a button with the player's shape. The figure on the TV jumps. */
   avatar: "Character",
+  dinosaurs: "Dinosaurs",
+  friends: "Friends",
+  goAvatar: "Go",
+  cancelAvatar: "Cancel",
   prevAvatar: "Previous character",
   nextAvatar: "Next character",
   originalShape: "Original shape",

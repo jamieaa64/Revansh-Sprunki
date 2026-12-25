@@ -60,8 +60,9 @@ export class Gull {
   hop = 0;
   /** 0 on its feet, 1 in the air. */
   air = 0;
-  private readonly lift = new Group();
-  private readonly head = new Group();
+  readonly body: Mesh;
+  readonly lift = new Group();
+  readonly head = new Group();
   private readonly jaw: Mesh;
   private readonly pupils: Mesh;
   private readonly wings: [Mesh, Mesh];
@@ -107,6 +108,7 @@ export class Gull {
     this.note = new Mesh(nest.note, nest.paint);
     this.note.position.set(0, 0.26, 0.86);
     this.note.rotation.x = -0.3;
+    this.body = body;
     this.lift.add(body, this.head, ...this.wings);
     this.group.add(this.lift, this.note);
   }

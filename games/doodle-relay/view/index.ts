@@ -127,7 +127,8 @@ class Office implements View<State> {
       const plate = el("div", "dr-plate");
       const score = el("strong", "", "0");
       plate.append(el("span", "", name), score);
-      root.append(snail(id), letter, plate);
+      const drawing = snail(id);
+      root.append(ctx.portrait?.(id, drawing) ?? drawing, letter, plate);
       this.root.append(root);
       this.clerks.set(id, { root, letter, score, x, busy: 0 });
     });

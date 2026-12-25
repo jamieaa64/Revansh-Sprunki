@@ -2108,3 +2108,49 @@ body {
     height: 50px;
   }
 }
+
+.avatar-cancel {
+  margin-left: auto;
+  width: 46px;
+  margin-right: 8px;
+  height: 44px;
+  font-size: 32px;
+  line-height: 1;
+}
+.avatar-library {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+}
+.avatar-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: #230c31;
+  border-radius: 22px;
+}
+.avatar-tabs button {
+  font-size: clamp(13px, 3.8vw, 17px);
+  border-radius: 20px;
+  min-height: 38px;
+}
+.avatar-tabs [aria-pressed="true"] {
+  background: #ffe165;
+  color: var(--ink);
+}
+.avatar-grid.wide-tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wide-tiles button {
+  font-size: clamp(11px, 3.1vw, 15px);
+  overflow-wrap: anywhere;
+}
+.avatar-hero h2 {
+  font-size: clamp(18px, 5.8vw, 26px);
+}
+.avatar-choice strong {
+  overflow-wrap: anywhere;
+  font-size: clamp(15px, 4.4vw, 22px);
+}

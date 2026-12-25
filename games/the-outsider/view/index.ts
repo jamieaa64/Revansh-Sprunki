@@ -66,7 +66,8 @@ class Barn implements View<State> {
       const plate = el("div", "to-plate");
       const score = el("strong", "", "0");
       plate.append(el("span", "", name), score);
-      root.append(sheep(id), votes, gained, plate);
+      const drawing = sheep(id);
+      root.append(ctx.portrait?.(id, drawing) ?? drawing, votes, gained, plate);
       this.root.append(root);
       this.flock.set(id, { root, votes, gained, score, x });
     });

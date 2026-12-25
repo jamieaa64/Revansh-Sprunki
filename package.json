@@ -31,6 +31,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
+    "@napi-rs/canvas": "0.1.80",
     "@types/node": "^22.20.8",
     "@types/three": "^0.188.0",
     "@types/ws": "^8.18.2",

@@ -46,6 +46,24 @@ server.on("request", (req, res) => {
     return res.end(JSON.stringify({ local: visitor ? null : homeAddress() }));
   }
   if (path === "/app.json" || path === "/app.apk") return sendApp(path, res);
+  // Local operators can mount only the Phase 1 takes. No directory listing,
+  // arbitrary paths or automatic download of recordings in a public build.
+  if (path === "/band") {
+    res.setHeader("content-type", "application/json");
+    res.setHeader("cache-control", "no-store");
+    return res.end(JSON.stringify(!!process.env.BAND_DIR));
+  }
+  if (process.env.BAND_DIR && /^\/band\/(?:[0-9]|1[0-8])-[01]\.wav$/.test(path)) {
+    try {
+      const bytes = readFileSync(join(process.env.BAND_DIR, path.slice(6)));
+      res.setHeader("content-type", "audio/wav");
+      res.setHeader("cache-control", "private, no-store");
+      return res.end(bytes);
+    } catch {
+      res.statusCode = 204;
+      return res.end();
+    }
+  }
   if (path === "/music") return sendMusic(req, res);
   if (path === "/home") return void home(req, res);
   pages(req, res);
@@ -215,6 +233,7 @@ function builtPages(folder: string) {
     ".woff2": "font/woff2",
     ".wasm": "application/wasm",
     ".glb": "model/gltf-binary",
+    ".wav": "audio/wav",
     ".webmanifest": "application/manifest+json",
   };
   // The whole site is a few megabytes, so each file is read and packed once.
@@ -249,7 +268,7 @@ function builtPages(folder: string) {
     res.setHeader("referrer-policy", "no-referrer");
     res.setHeader(
       "content-security-policy",
-      "default-src 'self'; connect-src 'self' ws: wss:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; frame-ancestors 'none'; base-uri 'none'",
+      "default-src 'self'; connect-src 'self' blob: ws: wss:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; frame-ancestors 'none'; base-uri 'none'",
     );
     res.setHeader("cache-control", name.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "no-cache");
     res.setHeader("vary", "accept-encoding");

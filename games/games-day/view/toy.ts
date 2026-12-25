@@ -28,6 +28,7 @@ export class Toy {
   /** Leans, squashes and jumps. */
   readonly frame = new Group();
   readonly marker = new Group();
+  readonly body: Mesh;
   readonly armL: Mesh;
   readonly armR: Mesh;
   readonly legL: Mesh;
@@ -41,6 +42,7 @@ export class Toy {
     this.seat = seat;
     const { color, ink } = seatLook(seat);
     const body = new Mesh(shell(seat, color), metal);
+    this.body = body;
     this.armL = new Mesh(arm(color), metal);
     this.armR = new Mesh(arm(color), metal);
     this.legL = new Mesh(leg(), metal);

@@ -18,7 +18,8 @@ const HIPS = [
 export class GoatFigure {
   readonly group = new Group();
   readonly marker: Mesh;
-  private readonly tilt = new Group();
+  readonly tilt = new Group();
+  readonly costume = new Group();
   private readonly body: Mesh;
   private readonly head: Mesh;
   private readonly dazed: Mesh;
@@ -55,7 +56,8 @@ export class GoatFigure {
     this.shame.scale.setScalar(1.15);
     this.marker = piece("marker", 9);
     this.marker.renderOrder = 7.5 + order * 0.01;
-    this.tilt.add(...this.legs.slice(0, 2), this.body, ...this.legs.slice(2), this.shame, this.head, this.dazed);
+    this.tilt.add(this.costume);
+    this.costume.add(...this.legs.slice(0, 2), this.body, ...this.legs.slice(2), this.shame, this.head, this.dazed);
     this.tilt.position.y = 0.66;
     this.group.add(this.tilt);
     this.group.scale.setScalar(BIG);

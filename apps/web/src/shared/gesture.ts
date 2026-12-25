@@ -16,7 +16,8 @@ export class Gesture {
     this.head = model.getObjectByName(`${model.name}-head`);
     this.rest = this.head?.rotation.clone();
     this.offset = [...model.name].reduce((sum, c) => sum + c.charCodeAt(0), 0) % 11;
-    this.group.add(model, this.glove);
+    this.group.add(model);
+    if (this.head) this.group.add(this.glove);
     const part = (x: number, y: number, w: number, h: number, angle: number) => {
       const mesh = new Mesh(this.ball, this.fabric);
       mesh.scale.set(w, h, 0.06);

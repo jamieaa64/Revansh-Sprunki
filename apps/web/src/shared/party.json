@@ -3,67 +3,213 @@
   "characters": [
     {
       "id": "oren",
-      "name": "Oren"
+      "name": "Oren",
+      "slot": 0
     },
     {
       "id": "jevin",
-      "name": "Jevin"
+      "name": "Jevin",
+      "slot": 18
     },
     {
       "id": "simon",
-      "name": "Simon"
+      "name": "Simon",
+      "slot": 13
     },
     {
       "id": "vineria",
-      "name": "Vineria"
+      "name": "Vineria",
+      "slot": 4
     },
     {
       "id": "pinki",
-      "name": "Pinki"
+      "name": "Pinki",
+      "slot": 17
     },
     {
       "id": "sky",
-      "name": "Sky"
+      "name": "Sky",
+      "slot": 9
     },
     {
       "id": "durple",
-      "name": "Durple"
+      "name": "Durple",
+      "slot": 11
     },
     {
       "id": "wenda",
-      "name": "Wenda"
+      "name": "Wenda",
+      "slot": 16
     },
     {
       "id": "raddy",
-      "name": "Raddy"
+      "name": "Raddy",
+      "slot": 1
     },
     {
       "id": "gray",
-      "name": "Gray"
+      "name": "Gray",
+      "slot": 5
     },
     {
       "id": "clukr",
-      "name": "Clukr"
+      "name": "Clukr",
+      "slot": 2
     },
     {
       "id": "fun-bot",
-      "name": "Fun Bot"
+      "name": "Fun Bot",
+      "slot": 3
     },
     {
       "id": "brud",
-      "name": "Brud"
+      "name": "Brud",
+      "slot": 6
     },
     {
       "id": "garnold",
-      "name": "Garnold"
+      "name": "Garnold",
+      "slot": 7
     },
     {
       "id": "owakcx",
-      "name": "OWAKCX"
+      "name": "OWAKCX",
+      "slot": 8
     },
     {
       "id": "tunner",
-      "name": "Tunner"
+      "name": "Tunner",
+      "slot": 14
+    },
+    {
+      "id": "mr-sun",
+      "name": "Mr. Sun",
+      "slot": 10
+    },
+    {
+      "id": "mr-tree",
+      "name": "Mr. Tree",
+      "slot": 12
+    },
+    {
+      "id": "computer",
+      "name": "Computer",
+      "slot": 15
+    },
+    {
+      "id": "e",
+      "name": "E",
+      "visitor": true
+    },
+    {
+      "id": "j",
+      "name": "J",
+      "visitor": true
+    },
+    {
+      "id": "little-rex",
+      "name": "T-rex",
+      "visitor": true
+    },
+    {
+      "id": "tyrannosaurus",
+      "name": "Tyrannosaurus",
+      "dino": 0
+    },
+    {
+      "id": "triceratops",
+      "name": "Triceratops",
+      "dino": 1
+    },
+    {
+      "id": "velociraptor",
+      "name": "Velociraptor",
+      "dino": 2
+    },
+    {
+      "id": "stegosaurus",
+      "name": "Stegosaurus",
+      "dino": 3
+    },
+    {
+      "id": "brachiosaurus",
+      "name": "Brachiosaurus",
+      "dino": 4
+    },
+    {
+      "id": "ankylosaurus",
+      "name": "Ankylosaurus",
+      "dino": 5
+    },
+    {
+      "id": "parasaurolophus",
+      "name": "Parasaurolophus",
+      "dino": 6
+    },
+    {
+      "id": "spinosaurus",
+      "name": "Spinosaurus",
+      "dino": 7
+    },
+    {
+      "id": "allosaurus",
+      "name": "Allosaurus",
+      "dino": 8
+    },
+    {
+      "id": "pachycephalosaurus",
+      "name": "Pachycephalosaurus",
+      "dino": 9
+    },
+    {
+      "id": "diplodocus",
+      "name": "Diplodocus",
+      "dino": 10
+    },
+    {
+      "id": "carnotaurus",
+      "name": "Carnotaurus",
+      "dino": 11
+    },
+    {
+      "id": "dilophosaurus",
+      "name": "Dilophosaurus",
+      "dino": 12
+    },
+    {
+      "id": "iguanodon",
+      "name": "Iguanodon",
+      "dino": 13
+    },
+    {
+      "id": "styracosaurus",
+      "name": "Styracosaurus",
+      "dino": 14
+    },
+    {
+      "id": "therizinosaurus",
+      "name": "Therizinosaurus",
+      "dino": 15
+    },
+    {
+      "id": "kentrosaurus",
+      "name": "Kentrosaurus",
+      "dino": 16
+    },
+    {
+      "id": "corythosaurus",
+      "name": "Corythosaurus",
+      "dino": 17
+    },
+    {
+      "id": "oviraptor",
+      "name": "Oviraptor",
+      "dino": 18
+    },
+    {
+      "id": "meteor",
+      "name": "Meteor",
+      "dino": 19
     }
   ]
 }

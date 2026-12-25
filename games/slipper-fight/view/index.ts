@@ -218,6 +218,7 @@ class IslandView implements View<State> {
         const g = buildGranny(id, team);
         list.set(id, g);
         this.scene.add(g.group, g.marker);
+        this.ctx.dress?.(id, g.body, { height: 2.6, turn: Math.PI / 2, hide: [g.whole] });
       }
     }
   }

@@ -19,7 +19,8 @@ import { merge, parcelShape, seatShape, tint } from "./shapes.ts";
 export class Person {
   readonly group = new Group();
   readonly marker = new Group();
-  private readonly body = new Group();
+  readonly figure: Mesh;
+  readonly body = new Group();
   private readonly legs: Mesh[];
   private readonly pack: Mesh;
   private readonly shield: Mesh;
@@ -56,6 +57,7 @@ export class Person {
     });
     this.pack = new Mesh(parcelShape(0.62), new MeshLambertMaterial({ vertexColors: true }));
     this.pack.position.set(-0.26, 0.4, 0);
+    this.figure = figure;
     this.body.add(figure, this.pack);
     this.shield = new Mesh(
       new RingGeometry(0.42, 0.54, 28).rotateX(-Math.PI / 2),

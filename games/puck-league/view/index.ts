@@ -122,6 +122,8 @@ class TableView implements View<State> {
     this.models = state.figures.map((f) => {
       const model = buildFigure(f.seat, f.team);
       this.scene.add(model.group);
+      if (f.seat !== null)
+        this.ctx.dress?.(f.seat, model.body, { height: 3, y: 0.37, turn: Math.PI / 2, hide: [model.figure] });
       if (model.marker) this.scene.add(model.marker);
       return model;
     });

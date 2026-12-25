@@ -24,7 +24,7 @@ import type { Crew, EventSet, Shot } from "./sets/set.ts";
 import { StonesSet } from "./sets/stones.ts";
 import { TowerSet } from "./sets/tower.ts";
 import { MARCH } from "./song.ts";
-import { Toy } from "./toy.ts";
+import { TALL, Toy } from "./toy.ts";
 import { enamel, reflections } from "./world.ts";
 
 const DUSK = "#16252c";
@@ -74,9 +74,13 @@ class MedalView implements View<State> {
     const sparks = new Bits(new PlaneGeometry(1, 1), ctx.quality === "low" ? 90 : 260);
     this.scene.add(sparks.mesh);
     const toys = new Map(ctx.seats.map(({ id }) => [id, new Toy(id, metal)]));
-    for (const toy of toys.values()) this.scene.add(toy.root, toy.marker);
+    for (const toy of toys.values()) {
+      this.scene.add(toy.root, toy.marker);
+      ctx.dress?.(toy.seat, toy.frame, { height: TALL - 0.24, y: 0.24, perform: true, hide: [toy.body] });
+    }
     this.crew = {
       toys,
+      celebrate: ctx.celebrate,
       metal,
       sparks,
       audio: ctx.audio,

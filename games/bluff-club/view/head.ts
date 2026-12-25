@@ -80,7 +80,7 @@ export class Head {
   lookY = 0;
   /** Seconds of jumping left. */
   hop = 0;
-  private readonly tilt = new Group();
+  readonly tilt = new Group();
   private readonly pupils: Mesh;
   private readonly mouth: Mesh;
   private readonly brows: [Mesh, Mesh];

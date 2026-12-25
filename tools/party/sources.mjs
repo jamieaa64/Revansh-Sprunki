@@ -13,4 +13,11 @@ export const sources = {
   "characters/oren.ts": "e1af8752a2e5f77adaa5cb2e1f85310001dca06f21f795d22b422e4a6a6fb184",
   "characters/choreography.mjs": "9e52c9fda8136ca1f04f9bfb7a070967ad43819eebd4af506956d3f36f67f66a",
   "characters/catalog.mjs": "96b4df0237598e79a1650214e3f626d4a4032f790812faf2a17d2235caf463a5",
+  "characters/friends.ts": "6c59f25a18aafc7a2d0480d9c3b7fe4cb8c58a21d04e30a78c3da7201b088d54",
+  "characters/expressions.ts": "214a8bb53e1802152314819f68d269709df8b9f20668fe1b8a261d7855643c24",
+  "characters/dinosaur.ts": "cb501d5292dc4227c9d139f52a0c660685d66cc64d03cc28ee69d37a4defd0f2",
+  "characters/anatomy.ts": "fda4f516859c21cd0a701a1486b1a7e8c26157ac8fe2bd84814f3bd803d7fd50",
+  "characters/meteor.ts": "6f2f1d509f7681903202168fd42bcd6d98b9a015cc26a896b2656bdeaba21035",
+  "characters/dinosaurs.mjs": "04aa50bb8369923cd6a1c4f27b65f3701f18c8c71e017f7c221ec833a7e129f1",
+  "dino-audio.mjs": "82574cab12d066d9ac65b632ce2dcdcf0e74753b544b05a11a28ac6541dea184",
 };

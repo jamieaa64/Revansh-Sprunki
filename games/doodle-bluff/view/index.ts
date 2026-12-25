@@ -4,6 +4,7 @@ import { Stage } from "@gamerr/kit/stage";
 import {
   CylinderGeometry,
   Group,
+  HemisphereLight,
   InstancedMesh,
   type Material,
   Mesh,
@@ -58,6 +59,7 @@ class CaveView implements View<State> {
     this.ink = new Ink(PATCH.size / 100, "#2a1610", stick, 0.115);
     this.ink.group.position.set(...at(PATCH.x, PATCH.y, 0.03));
     this.scene.add(this.cave.group, this.ink.group);
+    if (ctx.dress) this.scene.add(new HemisphereLight(0xffe9cc, 0xffc4a9, 2.8));
 
     const n = ctx.seats.length;
     const width = Math.min(290, 1728 / n);
@@ -70,6 +72,7 @@ class CaveView implements View<State> {
       mammoth.group.scale.setScalar(Math.min(1.02, width / 205) * 0.9);
       this.herd.set(seat, mammoth);
       this.scene.add(mammoth.group);
+      ctx.dress?.(seat, mammoth.body, { height: 2.3, hide: [mammoth.costume] });
     }
     this.hud = new Hud(ctx.seats, this.spots, width, ctx.lang);
     ctx.root.append(this.hud.root);

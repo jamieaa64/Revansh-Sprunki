@@ -5,6 +5,7 @@ import {
   CircleGeometry,
   Color,
   Float32BufferAttribute,
+  HemisphereLight,
   InstancedMesh,
   type Material,
   Matrix4,
@@ -93,6 +94,13 @@ class ShootOut implements View<State> {
     this.figures = new Map(ctx.seats.map(({ id }) => [id, new Figure(id)]));
     this.markers = new Map(ctx.seats.map(({ id }) => [id, marker(id)]));
     this.scene.add(...this.markers.values());
+    if (ctx.dress) {
+      this.scene.add(new HemisphereLight(0xffffff, 0xffe3bf, 2.8));
+      for (const [id, figure] of this.figures) {
+        this.scene.add(figure.performer);
+        ctx.dress(id, figure.performer, { height: 1.06 });
+      }
+    }
 
     const sphere = new SphereGeometry(1, 20, 14);
     this.balls = pool(sphere, ink({ color: "#fffaf0", spots: true }), 9);

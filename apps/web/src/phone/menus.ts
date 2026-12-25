@@ -272,7 +272,7 @@ function lobby(
       h("span", {}, settingsOpen ? text().settings : s.host ? text().pickGame : own),
       h("button", { class: "small", click: settings }, settingsOpen ? text().done : text().settings),
     ),
-    s.avatar && !settingsOpen && avatarButton(seat, s.avatar, send),
+    s.avatar && !settingsOpen && avatarButton(seat, s.avatar, s.muted, send),
     ...(settingsOpen
       ? [
           h(

@@ -2,11 +2,13 @@
 
 The optional Sprunki character models are based on **Sprunki by NyankoBfLol** (https://nyankobflol.itch.io/). So Far So Good created the music game that inspired Sprunki. Additional modding resources credited to @craftyvision and @IncrediFedor1825. This independent fan project has no endorsement from the original creators.
 
-Original 3D art and animation by SprunkiVR contributors. This fork exports selected daytime figures, bakes resting eye colours and adds movements and a waving glove for the lobby and character picker. Bad Sketch also uses these figures as gallery visitors. The contributors’ artwork and these adaptations are shared under Creative Commons Attribution-ShareAlike 2.0 Generic, https://creativecommons.org/licenses/by-sa/2.0/ . Underlying character designs and third-party materials retain their respective rights. The models are separate from the MIT game code. No original recordings are included in the character pack.
+Original 3D art and animation by SprunkiVR contributors. This fork exports the daytime Vanilla, visitor and dinosaur models, bakes eye colours and performance clips, and adds gestures, game reactions and podium choreography. The contributors’ artwork and these adaptations are shared under Creative Commons Attribution-ShareAlike 2.0 Generic, https://creativecommons.org/licenses/by-sa/2.0/ . Underlying character designs and third-party materials retain their respective rights. The models are separate from the MIT game code. The public build includes no samples from the Scratch archive. It synthesizes new parts for Vanilla, E and J. The dinosaur music comes from the SprunkiVR contributors’ procedural score (only the Music stem of src/dino-audio.mjs). T-rex plays the Tyrannosaurus part. The optional BAND_DIR feature lets an operator supply their own licensed takes. No licence to redistribute those recordings is implied.
+
+Build dependency @napi-rs/canvas 0.1.80 (MIT, https://github.com/Brooooooklyn/canvas) renders the original rigs’ procedural faces and displays. Only rendered artwork is sent to players.
 
 Source and full credits: https://github.com/jamieaa64/SprunkiVR/blob/d917dfc0ef87dda902684eb078269b3d5b968b7d/CREDITS.md
 
-The build uses that revision of the GPL-2.0-or-later SprunkiVR model generators locally. The browser receives only GLB artwork, with no generator code.
+The build uses that revision of the GPL-2.0-or-later SprunkiVR model generators locally. The browser receives GLB artwork and rendered instrumental tracks. The generator code remains a build tool.
 
 # Licences of things we did not make
 

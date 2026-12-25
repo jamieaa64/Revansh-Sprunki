@@ -3,6 +3,7 @@ import { Stage } from "@gamerr/kit/stage";
 import {
   type BufferGeometry,
   Group,
+  HemisphereLight,
   Mesh,
   MeshBasicMaterial,
   type Object3D,
@@ -80,10 +81,12 @@ class MountainView implements View<State> {
     const low = ctx.quality === "low";
     this.paper = new MeshBasicMaterial({ map: this.sheet.texture, transparent: true, depthWrite: false });
     const bell = this.sheet.piece("cowbell");
+    if (ctx.dress) this.scene.add(new HemisphereLight(0xffffff, 0xc8afdc, 2.6));
     ctx.seats.forEach(({ id }, i) => {
       const goat = new GoatFigure(id, i, bell, this.paper);
       this.goats.set(id, goat);
       this.scene.add(goat.group, goat.marker);
+      ctx.dress?.(id, goat.tilt, { height: 1.55, y: -0.61, z: 0.04, hide: [goat.costume] });
     });
     this.ropes = new Ropes(ctx.seats.length - 1);
     this.puffs = new Bits(this.sheet, this.paper, "puff", low ? 30 : 80, -1);

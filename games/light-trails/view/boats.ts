@@ -97,3 +97,7 @@ export function tint(geometry: BufferGeometry, color: Color, x: number, y: numbe
   flat.setAttribute("color", new Float32BufferAttribute(colors, 3));
   return flat;
 }
+
+export function pilot() {
+  return { height: 1.54, x: 0.68, y: 0.73, turn: Math.PI / 2 };
+}

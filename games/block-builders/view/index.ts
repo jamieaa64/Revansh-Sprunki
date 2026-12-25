@@ -172,6 +172,7 @@ class IslandView implements View<State> {
     this.crabs = state.crabs.map((c) => {
       const model = buildCrab(c.seat, this.paint, QUALITY[this.ctx.quality].scale === 1);
       this.scene.add(model.group, model.marker);
+      this.ctx.dress?.(c.seat, model.body, { height: 1.72, y: 0.24, turn: Math.PI / 2, hide: [model.shell] });
       return model;
     });
     this.walk = state.crabs.map(() => 0);

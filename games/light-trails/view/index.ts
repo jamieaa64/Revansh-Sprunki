@@ -19,7 +19,7 @@ import { type Boat, lagoonOf, openWater, type State } from "../sim/index.ts";
 import { RULES } from "../sim/rules.ts";
 import type { Text } from "../text/en.ts";
 import { texts } from "../text/index.ts";
-import { type BoatModel, buildBoat } from "./boats.ts";
+import { type BoatModel, buildBoat, pilot } from "./boats.ts";
 import { Hud } from "./hud.ts";
 import { Land, onShore } from "./lagoon.ts";
 import { SONG } from "./song.ts";
@@ -117,6 +117,7 @@ class LagoonView implements View<State> {
       const model = buildBoat(id);
       this.boats.set(id, model);
       this.scene.add(model.group);
+      ctx.dress?.(id, model.hull, pilot());
       // Hums only for people. Eight at once are a drone.
       if (!bot && this.hums.length < 4) this.hums.push({ hum: ctx.audio.hum("triangle"), seat: id });
     }

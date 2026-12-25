@@ -74,7 +74,8 @@ class Hotel implements View<State> {
       const root = el("div", "lg-guest");
       root.style.setProperty("--wait", `${-i * 0.43}s`);
       const bubble = el("div", "lg-bubble");
-      root.append(guest(id), bubble);
+      const drawing = guest(id);
+      root.append(ctx.portrait?.(id, drawing) ?? drawing, bubble);
       const plate = el("div", "lg-plate");
       plate.style.left = `${x - width / 2 + 5}px`;
       plate.style.width = `${width - 10}px`;

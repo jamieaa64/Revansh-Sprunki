@@ -60,6 +60,7 @@ export class PodiumSet implements EventSet {
     const c = state.contest;
     if (c.kind !== "chase") return;
     const order = orderChase(c, (seat) => find(state, seat).lot);
+    this.crew.celebrate?.(order.slice(0, 3).map((p) => p.seat));
     for (const [i, { seat }] of order.entries()) {
       const toy = this.crew.toys.get(seat);
       if (!toy) continue;

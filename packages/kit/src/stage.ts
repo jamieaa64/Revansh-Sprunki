@@ -1,5 +1,6 @@
-import { type Camera, Mesh, type Object3D, type Scene, SRGBColorSpace, Texture, WebGLRenderer } from "three";
+import { type Camera, Group, Mesh, type Object3D, type Scene, SRGBColorSpace, Texture, WebGLRenderer } from "three";
 import type { Steps } from "./ahead.ts";
+import type { ViewContext } from "./game.ts";
 import { Pace, QUALITY, type Quality } from "./quality.ts";
 
 export * from "./ahead.ts";
@@ -12,6 +13,22 @@ export * from "./quality.ts";
  */
 /** A poster may export avatarCount to request models for its first seats. */
 export type Poster = (avatars?: readonly (import("three").Group | null)[]) => Object3D[];
+
+/** Share the same mounting point and orientation between a poster and live play. */
+export function mountAvatar(
+  parent: Object3D,
+  model: Group | undefined | null,
+  options: Parameters<NonNullable<ViewContext["dress"]>>[2],
+) {
+  if (!model) return;
+  const mount = new Group();
+  mount.scale.setScalar(options.height / 1.82);
+  mount.position.set(options.x ?? 0, options.y ?? 0, options.z ?? 0);
+  mount.rotation.y = options.turn ?? 0;
+  mount.add(model);
+  parent.add(mount);
+  for (const part of options.hide ?? []) part.visible = false;
+}
 
 export const STAGE_WIDTH = 1920;
 export const STAGE_HEIGHT = 1080;

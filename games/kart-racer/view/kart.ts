@@ -129,3 +129,7 @@ function balloonStripes(geometry: BufferGeometry, trim: string): BufferAttribute
   }
   return color;
 }
+
+export function pilot(model: ReturnType<typeof buildKart>) {
+  return { height: 1.82, x: -0.75, y: 1.58, turn: Math.PI / 2, hide: [model.head] };
+}

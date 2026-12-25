@@ -19,6 +19,7 @@ export interface HippoModel {
   group: Group;
   /** Leans, rolls and squashes. */
   body: Group;
+  hide: Mesh;
   ring: Mesh;
   crown: Mesh;
   marker: Group;
@@ -90,7 +91,7 @@ export function buildHippo(seat: number): HippoModel {
   back.renderOrder = 10;
   front.renderOrder = 11;
   marker.add(back, front);
-  return { group, body, ring, crown, marker, arrow: arrowShape(color, ink), halo };
+  return { group, body, hide, ring, crown, marker, arrow: arrowShape(color, ink), halo };
 }
 
 function stripes(color: string): BufferGeometry {
@@ -149,4 +150,8 @@ function outline(seat: number, size: number): ShapeGeometry {
     else shape.lineTo(x * size, y * size);
   });
   return new ShapeGeometry(shape);
+}
+
+export function pilot(model: ReturnType<typeof buildHippo>) {
+  return { height: 2.04, y: 0.51, turn: Math.PI / 2, hide: [model.hide] };
 }

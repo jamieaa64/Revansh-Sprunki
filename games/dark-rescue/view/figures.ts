@@ -105,7 +105,8 @@ export class Rescuer extends Figure {
   /** Where `CrewParts` draws the boots and the flame. */
   readonly legs: Object3D[];
   readonly flame = new Object3D();
-  private readonly body = new Group();
+  readonly figure: Mesh;
+  readonly body = new Group();
   private readonly ring: Mesh<BufferGeometry, MeshBasicMaterial>;
   private stride = 0;
   private fallen = 0;
@@ -137,6 +138,7 @@ export class Rescuer extends Figure {
       return leg;
     });
     this.hand.position.set(0.34, 0.45, 0);
+    this.figure = figure;
     this.body.add(figure, this.flame, this.hand);
     this.ring = new Mesh(
       new RingGeometry(0.36, 0.46, 28, 1, Math.PI / 2, -Math.PI * 2),

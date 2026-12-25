@@ -9,6 +9,7 @@ import type { Toy } from "../toy.ts";
 
 /** What a set may use. The toys stand in the scene, and each set poses them. */
 export interface Crew {
+  celebrate?(seats: readonly number[]): void;
   toys: Map<number, Toy>;
   metal: MeshStandardMaterial;
   sparks: Bits;

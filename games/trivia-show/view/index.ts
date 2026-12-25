@@ -57,6 +57,7 @@ class ShowView implements View<State> {
       const bulb = new Bulb(id, x[i] as number, size, this.soft);
       this.bySeat.set(id, bulb);
       this.scene.add(bulb.group);
+      ctx.dress?.(id, bulb.head, { height: 2.05, y: -0.86, hide: [bulb.costume] });
       return bulb;
     });
     const round = new CircleGeometry(1, 24);
@@ -187,7 +188,7 @@ class ShowView implements View<State> {
         const at = i * 2 + side;
         const ex = bulb.x + (side === 0 ? -0.25 : 0.25) * bulb.size;
         const ey = bulb.y - 0.12 * bulb.size;
-        const s = bulb.size;
+        const s = bulb.costume.visible ? bulb.size : 0;
         this.whites.setMatrixAt(at, this.matrix.makeScale(0.2 * s, 0.235 * s * open, 1).setPosition(ex, ey, 0.95));
         const px = ex + x * 0.085 * s;
         const py = ey + y * 0.1 * s * open;

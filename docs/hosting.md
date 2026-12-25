@@ -24,6 +24,20 @@ docker rm -f revansh
 docker run -d --name revansh --restart unless-stopped -p 5173:5173 revansh
 ```
 
+### Optional party music
+
+The party edition runs without an audio folder. All players use a shared 200 BPM clock on the TV. The two 16-beat phrases run for 4.8 seconds each. The picker on a phone previews just the selected performer. Go commits the choice. Closing the picker cancels it.
+
+On a trusted home network, you can supply your own authorised daytime recordings. Add these options to the Docker run command before the image name.
+
+```sh
+-e BAND_DIR=/app/local/band -v "/absolute/path/to/band:/app/local/band:ro"
+```
+
+Every client that can reach this server can fetch these files. Keep this mount off public servers unless distribution rights are clear. Use the slot numbers in `apps/web/src/shared/party.json` with filenames `0-0.wav` and `0-1.wav` through `18-0.wav` and `18-1.wav`. A missing or unreadable pair uses the built-in instrument. E and J have their own synthesized parts. Dinosaurs always use the generated Music stem. The pack toggle in host settings restores the stock presentation.
+
+### Running from source
+
 Without Docker you need [Node.js](https://nodejs.org) 22.18 or newer and pnpm: `pnpm install && pnpm build && pnpm start`. It prints its address.
 
 ## On the internet

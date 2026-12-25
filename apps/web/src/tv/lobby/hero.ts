@@ -1,6 +1,7 @@
 import type { Poster } from "@gamerr/kit/stage";
 import { Box3, Group, InstancedMesh, type Material, Mesh, type Object3D, Sprite, Texture, Vector3 } from "three";
 import { loadAvatar, release } from "../../shared/avatars.ts";
+import { performer } from "../../shared/performance.ts";
 import type { Rhythm } from "./rhythm.ts";
 
 /** Every game brings its own. Only the one of the picked game is loaded. */
@@ -15,7 +16,7 @@ interface Shown {
   game: string;
   /** Scaled to the room. */
   root: Group;
-  actors: { root: Object3D; y: number; scale: Vector3 }[];
+  actors: { root: Object3D; y: number; scale: Vector3; dance?: ReturnType<typeof performer> }[];
 }
 
 /** The figures of the picked game on their turntable. They change places when another game is picked. */
@@ -23,7 +24,7 @@ export class Hero {
   readonly group = new Group();
   private wanted = "";
   private choices: readonly string[] = [];
-  private count = 0;
+  private time = 0;
   private ticket = 0;
   private shown: Shown | null = null;
   private next: Shown | null = null;
@@ -39,23 +40,45 @@ export class Hero {
   }
 
   async show(game: string, avatars: readonly string[]): Promise<void> {
-    const previous = this.choices;
-    this.choices = avatars;
-    if (game === this.wanted && avatars.slice(0, this.count).every((id, i) => id === previous[i])) return;
+    const choices = avatars.filter((id) => id !== "original").slice(0, 3);
+    if (game === this.wanted && choices.join() === this.choices.join()) return;
+    this.choices = choices;
     this.wanted = game;
-    this.count = 0;
     const request = ++this.ticket;
     try {
       const file = await POSTERS.get(game)?.();
       if (this.ticket !== request) return;
-      this.count = file?.avatarCount ?? 0;
-      const models = await Promise.all(this.choices.slice(0, this.count).map((id) => loadAvatar(id).catch(() => null)));
-      if (this.ticket !== request) {
-        for (const model of models) if (model) release(model);
-        return;
+      let next: Shown;
+      if (choices.length) {
+        const models = await Promise.all(
+          choices.slice(0, file?.avatarCount ?? 3).map((id) => loadAvatar(id).catch(() => null)),
+        );
+        if (this.ticket !== request) {
+          for (const model of models) if (model) release(model);
+          return;
+        }
+        const lineup = models.filter((m): m is Group => !!m);
+        const figures = file?.avatarCount
+          ? file.poster(models)
+          : lineup.map((model, i) => {
+              const stand = new Group();
+              const side = i - (lineup.length - 1) / 2;
+              stand.position.set(side * 1.83, 0, side === 0 ? 0.35 : 0);
+              stand.rotation.y = -side * 0.32;
+              stand.add(model);
+              return stand;
+            });
+        if (!figures.length) return;
+        next = build(game, figures);
+        for (const model of lineup) {
+          const actor = next.actors.find((a) => a.root.getObjectById(model.id));
+          if (actor) actor.dance = performer(model);
+        }
+      } else {
+        next = file ? build(game, file.poster()) : { game, root: new Group(), actors: [] };
       }
       if (this.next) free(this.next.root);
-      this.next = file ? build(game, file.poster(models)) : { game, root: new Group(), actors: [] };
+      this.next = next;
       this.warm(this.next.root);
     } catch (error) {
       // The rest of the lobby does not need it.
@@ -68,7 +91,7 @@ export class Hero {
   }
 
   /** Returns true in the moment in which new figures arrive. */
-  update(dt: number, { beat, hit, energy }: Rhythm, calm: boolean): boolean {
+  update(dt: number, { beat, hit, energy, seconds }: Rhythm, calm: boolean): boolean {
     let arrived = false;
     if (this.next) {
       this.grown = this.shown ? this.grown - dt * 6 : 0;
@@ -94,7 +117,9 @@ export class Hero {
     this.leap = Math.max(0, this.leap - dt * 1.8);
     const jump = Math.sin(this.leap * Math.PI) * 0.8;
     const e = calm ? 0 : energy;
+    if (!calm) this.time += dt;
     actors.forEach((actor, i) => {
+      if (!calm) actor.dance?.(seconds ?? this.time);
       // They take turns. Whoever is alone jumps on every beat.
       const own = actors.length > 1 ? (beat + i) / 2 : beat;
       const up = Math.max(0, Math.sin((own % 1) * Math.PI * (actors.length > 1 ? 2 : 1)));

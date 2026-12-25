@@ -21,7 +21,7 @@ import { texts } from "../text/index.ts";
 import { Scarves, Wakes } from "./air.ts";
 import { Gate } from "./gates.ts";
 import { Hud } from "./hud.ts";
-import { buildKart, inkSteps, type KartModel } from "./kart.ts";
+import { buildKart, inkSteps, type KartModel, pilot } from "./kart.ts";
 import { buildLand, HAZE, inGorge, type Land } from "./land.ts";
 import { LOOKS, type Look } from "./looks.ts";
 import { place } from "./place.ts";
@@ -83,6 +83,7 @@ class SlipstreamView implements View<State> {
       const model = buildKart(id, this.steps);
       this.models.set(id, model);
       this.scene.add(model.group, model.marker, model.shadow);
+      ctx.dress?.(id, model.body, pilot(model));
     }
     this.hud = new Hud(ctx.seats, this.text);
     ctx.root.append(this.hud.root);

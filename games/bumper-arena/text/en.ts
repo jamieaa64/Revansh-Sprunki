@@ -14,7 +14,7 @@ export const en = {
     gapLeaper: "Gap leaper",
     keenestSwimmer: "Keenest swimmer",
     driestFeet: "Driest feet",
-    cleanestHippo: "Cleanest hippo",
+    cleanestHippo: "Cleanest swimmer",
   },
   floors: { bigBath: "The Big Bath", plughole: "The Plughole", twinTubs: "Twin Tubs", cross: "The Cross" },
 

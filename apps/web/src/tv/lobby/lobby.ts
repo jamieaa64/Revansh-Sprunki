@@ -1,6 +1,7 @@
 import { MAX_SEATS, seatLook } from "@gamerr/kit";
 import type { Audio, Recording } from "@gamerr/kit/audio";
 import { rememberPace, savedQuality } from "@gamerr/kit/stage";
+import { Band } from "../../shared/band.ts";
 import { h } from "../../shared/dom.ts";
 import type { Session } from "../session.ts";
 import { Rhythm } from "./rhythm.ts";
@@ -25,6 +26,7 @@ export class Lobby {
   private readonly audio: Audio;
   private readonly calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   private show: Show | null = null;
+  private band?: Band;
   private loading = false;
   private flat = wasSlow();
   private lastBeat = 0;
@@ -46,6 +48,13 @@ export class Lobby {
 
   /** Call after every change of the session. */
   update(): void {
+    if (this.session.phase === "lobby" && this.session.pack && this.audio.musicOutput) {
+      this.band ??= new Band(this.audio.musicOutput);
+      void this.band.play(this.lineup()).catch(() => this.band?.stop());
+    } else {
+      this.band?.stop();
+      this.band = undefined;
+    }
     if (!this.open) {
       this.close();
       return;
@@ -56,6 +65,7 @@ export class Lobby {
 
   tick(dt: number): void {
     if (!this.open) return;
+    this.rhythm.seconds = this.band?.seconds ?? null;
     this.rhythm.update(dt);
     const { show } = this;
     if (!show) {
@@ -109,11 +119,17 @@ export class Lobby {
     this.loading = false;
   }
 
+  private lineup() {
+    const picks = this.session.players.map((p) => this.session.avatarFor(p.seat)).filter((id) => id !== "original");
+    const hosts = ["e", "little-rex", "j"];
+    return [...picks, ...hosts.filter((id) => !picks.includes(id))].slice(0, 3);
+  }
+
   private fill(): void {
     const { show, session } = this;
     if (!show) return;
     const avatars = Array.from({ length: MAX_SEATS }, (_, seat) => session.avatarFor(seat));
-    show.pick(session.game.id, session.game.color, avatars);
+    show.pick(session.game.id, session.game.color, session.pack ? this.lineup() : []);
     show.seat(
       session.people.slice(0, MAX_SEATS).map((p, seat) => p && { color: seatLook(seat).color, connected: p.connected }),
       avatars,

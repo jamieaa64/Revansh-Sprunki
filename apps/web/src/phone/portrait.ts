@@ -1,6 +1,7 @@
 import { DirectionalLight, Group, HemisphereLight, OrthographicCamera, Scene, WebGLRenderer } from "three";
 import { Cast } from "../shared/avatars.ts";
 import { Gesture } from "../shared/gesture.ts";
+import { performer } from "../shared/performance.ts";
 import { OriginalPack } from "../tv/lobby/packs/original.ts";
 
 /** One WebGL context for the entire picker. The tiles are snapshots taken once
@@ -15,15 +16,19 @@ export class Portrait {
   private readonly original;
   private readonly calm = matchMedia("(prefers-reduced-motion: reduce)");
   private gesture?: Gesture;
+  private dance?: (t: number) => void;
+  private readonly clock: () => number | null;
   private time = 0;
   private last = 0;
   private frame = 0;
   private request = 0;
   private closed = false;
-  private drawingTiles = false;
+  private tileRequest = 0;
+  private readonly drawn = new Set<string>();
   private id = "";
 
-  constructor(canvas: HTMLCanvasElement, seat: number) {
+  constructor(canvas: HTMLCanvasElement, seat: number, clock: () => number | null) {
+    this.clock = clock;
     this.renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
     this.renderer.setSize(384, 384, false);
     this.camera.position.z = 6;
@@ -40,6 +45,7 @@ export class Portrait {
     if (this.closed || request !== this.request) return;
     this.gesture?.dispose();
     this.gesture = model ? new Gesture(model) : undefined;
+    this.dance = model ? performer(model) : undefined;
     this.id = id;
     this.pivot.clear();
     if (this.gesture) this.pivot.add(this.gesture.group);
@@ -65,6 +71,8 @@ export class Portrait {
     this.last = now;
     this.time += dt;
     this.gesture?.pose(dt, calm);
+    const song = this.clock();
+    if (!calm && song !== null) this.dance?.(song);
     const t = calm ? 0 : this.time;
     this.pivot.rotation.set(0, Math.sin(t * 1.55) * 0.21, Math.sin(t * 2.55) * 0.055);
     if (this.id === "original") {
@@ -85,21 +93,22 @@ export class Portrait {
     this.renderer.render(this.scene, this.camera);
   };
 
-  /** Load the full set only after the player opens the chooser. */
+  /** Draw only the visible category, reusing the static tiles when revisiting it. */
   async tiles(tiles: Map<string, HTMLCanvasElement>) {
-    if (this.drawingTiles) return;
-    this.drawingTiles = true;
+    const request = ++this.tileRequest;
     const camera = new OrthographicCamera(-0.88, 0.88, 1.94, 0.18, 0.1, 20);
     camera.position.z = 6;
     for (const [id, tile] of tiles) {
-      if (this.closed) break;
+      if (this.closed || request !== this.tileRequest) break;
+      if (this.drawn.has(id)) continue;
       const model = await this.cast.get(id);
-      if (this.closed) break;
+      if (this.closed || request !== this.tileRequest) break;
       if (!model) continue;
       this.pivot.visible = false;
       this.scene.add(model);
       this.renderer.render(this.scene, camera);
       tile.getContext("2d")?.drawImage(this.renderer.domElement, 0, 0, tile.width, tile.height);
+      this.drawn.add(id);
       this.scene.remove(model);
       this.pivot.visible = true;
       this.renderer.render(this.scene, this.camera);

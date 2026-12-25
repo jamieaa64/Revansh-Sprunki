@@ -16,6 +16,7 @@ import { box, merge, outline, tint } from "./shapes.ts";
 export interface CrabModel {
   group: Group;
   /** Bobs and leans. */
+  shell: Mesh;
   body: Group;
   legs: [Mesh, Mesh];
   claws: [Group, Group];
@@ -38,7 +39,7 @@ export function buildCrab(seat: number, paint: Material, shadows: boolean): Crab
   };
   const both = [1, -1];
   const body = new Group();
-  add(
+  const shell = add(
     merge([
       tint(ball(1, 0.78, 0.52, 1.04, 22, 14), color, 0, 0.78, 0),
       tint(ball(1, 0.72, 0.3, 0.94, 18, 10), pale, 0.05, 0.58, 0),
@@ -96,7 +97,7 @@ export function buildCrab(seat: number, paint: Material, shadows: boolean): Crab
   marker.add(badge);
   const group = new Group();
   group.add(body);
-  return { group, body, legs, claws, marker };
+  return { group, shell, body, legs, claws, marker };
 }
 
 function hat(): BufferGeometry[] {

@@ -14,13 +14,16 @@ export async function loadAvatar(id: string): Promise<Group | null> {
   if (!party.characters.some((c) => c.id === id)) return null;
   const url = files[`../../local/party/${id}.glb`];
   if (!url) return null;
-  const { scene } = await loader.loadAsync(url);
+  const { scene, animations } = await loader.loadAsync(url);
+  scene.animations = animations;
   const box = new Box3().setFromObject(scene);
   const size = box.getSize(new Vector3());
   const scale = 1.82 / Math.max(size.x, size.y);
   scene.scale.setScalar(scale);
   scene.position.y = -box.min.y * scale;
   scene.name = id;
+  // Keep the centre of long-tailed models on their own tile.
+  scene.position.x = (-(box.min.x + box.max.x) * scale) / 2;
   return scene;
 }
 
@@ -28,7 +31,10 @@ export function release(model: Group) {
   model.traverse((node) => {
     if (!(node instanceof Mesh)) return;
     node.geometry.dispose();
-    for (const material of [node.material].flat()) material.dispose();
+    for (const material of [node.material].flat()) {
+      material.map?.dispose();
+      material.dispose();
+    }
   });
 }
 

@@ -74,6 +74,7 @@ class FuseView implements View<State> {
       const person = new Person(id);
       this.people.set(id, person);
       this.scene.add(person.group, person.marker);
+      ctx.dress?.(id, person.body, { height: 1.06, y: 0.18, turn: Math.PI / 2, hide: [person.figure] });
     }
     this.camera.position.copy(this.home);
     this.camera.lookAt(this.look);
