@@ -76,8 +76,13 @@ class Stage implements View<State> {
       people.append(
         ...state.players
           .filter((p) => p.side === side)
-          .map((p) => {
+          .map((p, i) => {
             const node = el("p", "", seatIcon(p.seat), el("span", "", nameOf(state, p.seat, this.ctx.lang)));
+            const actor = this.ctx.illustration?.(p.seat);
+            if (actor) {
+              actor.style.setProperty("--slot", String(i));
+              node.append(actor);
+            }
             node.dataset.seat = String(p.seat);
             return node;
           }),

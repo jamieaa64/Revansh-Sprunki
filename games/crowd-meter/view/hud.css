@@ -414,3 +414,18 @@
     transition: none !important;
   }
 }
+
+.cm-plate canvas {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 4px);
+  width: 98px;
+  height: 112px;
+  filter: drop-shadow(0 0 5px #201728);
+  transform-origin: bottom;
+}
+
+.cm-plate.turn canvas {
+  transform: scale(1.25);
+  filter: drop-shadow(0 0 8px var(--gold));
+}

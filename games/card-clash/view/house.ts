@@ -17,7 +17,7 @@ export type Mood = "in" | "peek" | "out" | "proud";
 export class House {
   readonly group = new Group();
   mood: Mood = "in";
-  private readonly bird = new Group();
+  readonly bird = new Group();
   private readonly wings: Mesh[];
   private readonly beak: Mesh;
   private readonly toCenter: number;

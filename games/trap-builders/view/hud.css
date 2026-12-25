@@ -258,3 +258,20 @@
     transform: translate(-50%, -150%) rotate(-3deg);
   }
 }
+
+/* During construction the runners leave the course so players can place traps. */
+.sock-patch canvas {
+  display: none;
+}
+
+.sock-hud.building .sock-patch canvas {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 74px;
+  height: 85px;
+  background: var(--c);
+  border-radius: 20px;
+  filter: drop-shadow(0 2px 2px #27172c55);
+}

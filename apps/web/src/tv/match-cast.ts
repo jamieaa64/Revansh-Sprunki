@@ -23,7 +23,7 @@ class Player {
   dance?: ReturnType<typeof performer>;
   guests: Group[] = [];
   guest?: ReturnType<typeof performer>;
-  illustration?: { placeholder: SVGSVGElement; canvas: HTMLCanvasElement };
+  illustration?: { placeholder?: SVGSVGElement; canvas: HTMLCanvasElement };
 
   constructor(seat: number, id: string, name: string) {
     this.seat = seat;
@@ -104,15 +104,29 @@ export class MatchCast {
     }
   }
 
-  readonly portrait: NonNullable<ViewContext["portrait"]> = (seat, placeholder) => {
+  private illustrationFor(seat: number) {
     const p = this.players.find((player) => player.seat === seat);
-    if (!p || p.id === "original" || !this.renderer) return placeholder;
-    const canvas = document.createElement("canvas");
-    canvas.width = 210;
-    canvas.height = 240;
-    canvas.className = placeholder.getAttribute("class") ?? "";
-    p.illustration = { placeholder, canvas };
-    this.renderer.setPixelRatio(2.5);
+    if (!p || p.id === "original" || !this.renderer) return null;
+    if (!p.illustration) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 210;
+      canvas.height = 240;
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.style.display = "none";
+      p.illustration = { canvas };
+      if (this.renderer.getPixelRatio() !== 2.5) this.renderer.setPixelRatio(2.5);
+    }
+    return p.illustration;
+  }
+
+  readonly illustration = (seat: number) => this.illustrationFor(seat)?.canvas ?? null;
+
+  readonly portrait: NonNullable<ViewContext["portrait"]> = (seat, placeholder) => {
+    const art = this.illustrationFor(seat);
+    if (art) {
+      art.placeholder = placeholder;
+      art.canvas.className = placeholder.getAttribute("class") ?? "";
+    }
     return placeholder;
   };
 
@@ -224,6 +238,7 @@ export class MatchCast {
     for (const { illustration, pivot, x } of this.players) {
       if (!illustration || !pivot.children.length) continue;
       const { placeholder, canvas } = illustration;
+      if (!placeholder?.isConnected && !canvas.isConnected) continue;
       const ctx = canvas.getContext("2d");
       if (!ctx) continue;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -238,7 +253,8 @@ export class MatchCast {
         canvas.width,
         canvas.height,
       );
-      if (placeholder.isConnected) placeholder.replaceWith(canvas);
+      if (canvas.style.display) canvas.style.removeProperty("display");
+      if (placeholder?.isConnected) placeholder.replaceWith(canvas);
     }
   }
 

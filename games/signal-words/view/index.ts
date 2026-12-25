@@ -21,7 +21,7 @@ class Station implements View<State> {
     const text = texts.in(ctx.lang);
     this.root.className = `sw${ctx.reducedMotion ? " still" : ""}`;
     this.board = new Board(text, ctx.lang);
-    this.trains = new Trains(text);
+    this.trains = new Trains(text, ctx.portrait);
     this.root.append(hall(), this.board.root, this.trains.root);
     ctx.root.append(this.root);
     ctx.audio.intensity = 0;

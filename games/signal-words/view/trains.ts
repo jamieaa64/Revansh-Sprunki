@@ -1,4 +1,4 @@
-import { type Side, seatIcon } from "@gamerr/kit";
+import { type Side, seatIcon, type ViewContext } from "@gamerr/kit";
 import { el, picture, setText } from "@gamerr/kit/dom";
 import { giverOf, guessersOf, leftOf, playerAt, type State, totalOf } from "../sim/index.ts";
 import { TEAMS } from "../sim/rules.ts";
@@ -25,7 +25,10 @@ export class Trains {
   private readonly text: Text;
   private readonly rows: [Row, Row];
 
-  constructor(text: Text) {
+  private readonly portrait: ViewContext["portrait"];
+
+  constructor(text: Text, portrait: ViewContext["portrait"]) {
+    this.portrait = portrait;
     this.text = text;
     this.rows = [this.row(0), this.row(1)];
     this.root.append(...this.rows.map((r) => r.root));
@@ -73,7 +76,10 @@ export class Trains {
   private fill(row: Row, state: Readonly<State>, seats: readonly number[]): void {
     const players = seats.filter((seat) => playerAt(state, seat));
     const helpers = seats.length - players.length;
-    const person = (seat: number) => [seatIcon(seat), el("span", "", playerAt(state, seat)?.name ?? "")];
+    const person = (seat: number) => {
+      const badge = seatIcon(seat);
+      return [this.portrait?.(seat, badge) ?? badge, el("span", "", playerAt(state, seat)?.name ?? "")];
+    };
     const [driver, ...rest] = players as [number, ...number[]];
     row.train.replaceChildren(
       el("div", "sw-steam", el("i"), el("i"), el("i"), el("i")),

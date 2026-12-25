@@ -63,7 +63,8 @@ class Cave implements View<State> {
   private build(state: Readonly<State>): void {
     for (const { seat } of state.players) {
       const name = el("p", "", seatIcon(seat), el("span", "", nameOf(state, seat, this.ctx.lang)));
-      const node = el("div", "ec-player", bat(seat), name);
+      const drawing = bat(seat);
+      const node = el("div", "ec-player", this.ctx.portrait?.(seat, drawing) ?? drawing, name);
       this.byPlayer.set(seat, node);
       this.bats.append(node);
     }

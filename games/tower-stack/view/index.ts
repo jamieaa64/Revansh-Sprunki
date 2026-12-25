@@ -89,6 +89,17 @@ class StationView implements View<State> {
     this.scene.environmentIntensity = 0.55;
     this.luggage = new Luggage(seats);
     this.hooks = new Hooks(seats);
+    // The crew watches from either side of the station platform.
+    seats.forEach((seat, i) => {
+      const side = i % 2 ? 1 : -1;
+      ctx.dress?.(seat, this.scene, {
+        x: side * (9.6 + Math.floor(i / 2) * 2.35),
+        y: RULES.floor,
+        z: 0,
+        height: 3.3,
+        turn: -side * 0.55,
+      });
+    });
     this.bits = new Bits(ctx.quality === "low" ? 60 : 170, RULES.floor);
     this.hud = new Hud(ctx.seats, this.text);
     ctx.root.append(this.hud.root);

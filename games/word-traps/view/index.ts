@@ -296,12 +296,15 @@ class Office implements View<State> {
   private showPlate(state: Readonly<State>, p: Readonly<Player>): void {
     const plate = this.plates.get(p.seat);
     if (!plate) return;
-    if (!plate.root.firstChild)
+    if (!plate.root.firstChild) {
+      const signer = this.ctx.illustration?.(p.seat);
+      if (signer) plate.root.append(signer);
       plate.root.append(
         el("p", "", seatIcon(p.seat), el("span", "", this.name(state, p.seat))),
         el("div", "wt-points", plate.score, plate.plus),
         plate.trap,
       );
+    }
     setText(plate.score, String(p.score));
     const plus = state.phase === "verdict" && p.won !== 0;
     if (plus) setText(plate.plus, p.won > 0 ? `+${p.won}` : `−${-p.won}`);

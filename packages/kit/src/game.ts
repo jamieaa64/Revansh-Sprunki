@@ -128,6 +128,8 @@ export interface ViewContext {
       hide?: readonly import("three").Object3D[];
     },
   ): void;
+  /** One reusable animated canvas per seat, or null when playing with the original art. */
+  illustration?(seat: number): HTMLCanvasElement | null;
   /** Draw an animated portrait in place of an illustrated player. */
   portrait?(seat: number, placeholder: SVGSVGElement): SVGSVGElement;
   /** Carry the podium performance through to the results screen. */

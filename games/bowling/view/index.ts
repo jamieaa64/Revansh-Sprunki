@@ -87,6 +87,10 @@ class AlleyView implements View<State> {
       buildRoom(this.at, gap, soft),
     );
     this.lanes = seats.map(({ id }, i) => new Lane(id, this.at[i] as number, boards, !low));
+    // Keep the ball return and the aim line visible beside each bowler.
+    seats.forEach(({ id }, i) => {
+      ctx.dress?.(id, this.scene, { x: this.at[i]! + 0.76, z: 1.24, height: 1.45, turn: -0.48 });
+    });
     this.bends = seats.map(() => 0);
     for (const lane of this.lanes) this.scene.add(lane.group);
     this.balls = seats.map(({ id }) => new BallModel(this.scene, id, low, soft));

@@ -452,3 +452,42 @@
     transition: none !important;
   }
 }
+
+.nb-plate canvas {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 6px);
+  width: 96px;
+  height: 96px;
+  box-sizing: border-box;
+  object-fit: contain;
+  background: radial-gradient(circle at 38% 25%, #77efe9, #034365);
+  border: 6px solid #e9a849;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 4px #13172d,
+    0 3px 0 #733c24;
+}
+
+.nb-plate.done canvas {
+  border-color: var(--paper);
+}
+
+/* Keep the timer below the crew. Leave all nine betting rows clear during the dive. */
+.nb-hud:has(.nb-plate canvas) .nb-bar {
+  top: 1042px;
+}
+
+.nb-hud:has(.nb-row) .nb-plate canvas {
+  bottom: 4px;
+  left: -4px;
+  width: 62px;
+  height: 62px;
+  border-width: 4px;
+}
+
+.nb-hud.many:has(.nb-row) .nb-plate canvas {
+  width: 52px;
+  height: 52px;
+  bottom: 10px;
+}

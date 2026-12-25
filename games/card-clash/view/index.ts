@@ -111,6 +111,7 @@ class WorkshopView implements View<State> {
       const slot = places[i] as Slot;
       const size = Math.min(1.2, (slot.height - 78) / 178);
       const house = new House(id, -slot.side, shadows);
+      ctx.dress?.(id, house.bird, { y: -0.36, z: 0.15, height: 1.12, hide: [...house.bird.children] });
       const middle = (540 - slot.top - (slot.height - 66) / 2) / 100;
       const outer = (slot.side < 0 ? slot.left - 960 : slot.left + COLUMN - 960) / 100;
       house.group.position.set(outer - slot.side * 0.92 * size, middle - 0.1 * size, 0);

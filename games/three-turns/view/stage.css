@@ -257,3 +257,26 @@
 .tt.still {
   transition: none;
 }
+
+.tt-people canvas {
+  position: absolute;
+  bottom: 100%;
+  width: 126px;
+  height: 144px;
+  transform-origin: bottom;
+  filter: drop-shadow(0 4px 4px #220d32);
+}
+
+/* The centre of the stage belongs to the hat and the remaining card count. */
+.tt-box.side0 canvas {
+  left: calc(12px + var(--slot) * 130px);
+}
+
+.tt-box.side1 canvas {
+  left: calc(210px + var(--slot) * 130px);
+}
+
+.tt-people .star canvas {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 12px var(--team));
+}

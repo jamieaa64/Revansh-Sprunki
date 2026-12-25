@@ -113,14 +113,20 @@ class Radio implements View<State> {
       people.replaceChildren(
         ...state.players
           .filter((p) => p.side === side)
-          .map((p) =>
-            el(
+          .map((p, i) => {
+            const listener = this.ctx.illustration?.(p.seat);
+            const person = el(
               "p",
               `${p.seat === giver ? "giver" : ""} ${state.locks.includes(p.seat) && state.phase === "dial" ? "locked" : ""}`,
               seatIcon(p.seat),
               el("span", "", nameOf(state, p.seat, this.ctx.lang)),
-            ),
-          ),
+            );
+            if (listener) {
+              listener.style.setProperty("--slot", String(i));
+              person.append(listener);
+            }
+            return person;
+          }),
       );
     });
     setText(this.low, state.pair.ends[0] as string);

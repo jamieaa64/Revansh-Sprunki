@@ -99,7 +99,18 @@ class YardView implements View<State> {
     this.bell = yard.bell;
     this.chips = new Chips(ctx.quality === "low" ? 80 : 200);
     this.scene.add(sun, new HemisphereLight("#bcd9e6", "#5b4636", 1.25), yard.group, this.chips.mesh);
-    for (const { id } of ctx.seats) {
+    // Spectators stand on the timber rail, clear of the moving targets.
+    for (const [i, { id }] of ctx.seats.entries()) {
+      const side = i % 2 ? 1 : -1;
+      const count = Math.ceil(ctx.seats.length / 2);
+      const gap = Math.min(2.1, 4.6 / count);
+      ctx.dress?.(id, yard.group, {
+        x: side * (6.9 + (Math.floor(i / 2) - (count - 1) / 2) * gap),
+        y: -4.6,
+        z: 1.9,
+        height: gap * 1.35,
+        turn: -side * 0.55,
+      });
       this.sets.set(id, new AxeSet(this.scene, id, shadowMap > 0));
       const mark = new Mesh(
         new PlaneGeometry(0.8, 0.8),

@@ -83,6 +83,7 @@ class GolfView implements View<State> {
     this.people = new Set(ctx.seats.filter((s) => !s.bot).map((s) => s.id));
     for (const { id } of ctx.seats) {
       const ball = new Ball(id, this.soft);
+      ctx.dress?.(id, ball.rider, { height: 1.85 });
       this.balls.set(id, ball);
       this.scene.add(ball.group);
     }

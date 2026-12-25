@@ -121,7 +121,7 @@ class LaundryView implements View<State> {
       this.scene.add(sock.group, sock.marker);
       ctx.dress?.(id, sock.group, { height: 1.55, hide: [sock.costume] });
     }
-    this.hud = new Hud(ctx.seats, this.text);
+    this.hud = new Hud(ctx, this.text);
     ctx.root.append(this.hud.root);
     ctx.audio.play(SONG);
   }

@@ -141,6 +141,7 @@ async function openView(): Promise<void> {
     const made = await files.createView({
       dress: players?.dress,
       portrait: players?.portrait,
+      illustration: players?.illustration,
       celebrate: (seats) => players?.celebrate(seats),
       root: gameRoot,
       seats: match.setup.seats,

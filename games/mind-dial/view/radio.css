@@ -310,3 +310,18 @@
   animation-duration: 0.01s;
   animation-iteration-count: 1;
 }
+
+.md-people canvas {
+  left: calc(var(--slot) * 25%);
+  position: absolute;
+  top: 100%;
+  width: 108px;
+  height: 124px;
+  transform-origin: bottom;
+  filter: drop-shadow(0 4px 3px #451c1488);
+}
+
+.md-team.on .giver canvas {
+  transform: scale(1.25);
+  filter: drop-shadow(0 0 9px var(--team));
+}

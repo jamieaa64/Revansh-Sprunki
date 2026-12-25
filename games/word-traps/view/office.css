@@ -647,3 +647,46 @@
   animation: none !important;
   transition: none;
 }
+
+.wt-plate canvas {
+  float: right;
+  width: 88px;
+  height: 100px;
+  margin-top: -4px;
+  background: #fff4d9;
+  border: 4px dashed #bc9d6b;
+  transform: rotate(5deg);
+}
+
+.many .wt-plate canvas {
+  position: absolute;
+  right: 12px;
+  top: 49px;
+  width: 54px;
+  height: 62px;
+}
+
+.wt-plate.active canvas {
+  transform: rotate(-6deg);
+}
+
+.wt-plate.done:has(canvas)::after {
+  right: 4px;
+  top: 92px;
+  color: #134e3d;
+  background: #8ff0bd;
+  border-radius: 50%;
+  font-size: 32px;
+  width: 40px;
+  line-height: 40px;
+  text-align: center;
+}
+
+.wt-plate.changed canvas {
+  display: none;
+}
+
+.many .wt-plate:has(canvas) > p {
+  font-size: 26px;
+  gap: 6px;
+}

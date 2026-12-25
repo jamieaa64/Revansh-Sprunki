@@ -1,4 +1,4 @@
-import { type Seat, seatIcon, seatLook } from "@gamerr/kit";
+import { seatIcon, seatLook, type ViewContext } from "@gamerr/kit";
 import type { Offer, State } from "../sim/index.ts";
 import { roomOf } from "../sim/index.ts";
 import type { Text } from "../text/en.ts";
@@ -31,7 +31,7 @@ export class Hud {
   private nextPop = 0;
   private countedFor = -1;
 
-  constructor(seats: readonly Seat[], text: Text) {
+  constructor({ seats, illustration }: ViewContext, text: Text) {
     this.text = text;
     const top = element("div", "sock-top");
     top.append(this.name, this.clock, this.goal);
@@ -46,6 +46,8 @@ export class Hud {
       label.textContent = name;
       const gains = element("div", "sock-gains");
       root.append(gains, seatIcon(id), score, label);
+      const builder = illustration?.(id);
+      if (builder) root.append(builder);
       row.append(root);
       this.patches.set(id, { root, score, gains });
     }
@@ -130,6 +132,7 @@ export class Hud {
     this.clock.classList.toggle("late", counts && left <= 5);
     this.clock.classList.toggle("rest", !counts);
 
+    this.root.classList.toggle("building", state.phase === "pick" || state.phase === "place");
     const tally = state.phase === "tally";
     for (const p of state.players) {
       const patch = this.patches.get(p.seat);

@@ -1,4 +1,4 @@
-import { grouped, type Lang, type Seat, seatIcon, seatLook } from "@gamerr/kit";
+import { grouped, type Lang, seatIcon, seatLook, type ViewContext } from "@gamerr/kit";
 import { nameOf } from "../phone.ts";
 import { active, hasAnswered, inDuel, type Player, questionNow, type State, sidePoints } from "../sim/index.ts";
 import { type Question, wording } from "../sim/questions.ts";
@@ -25,7 +25,7 @@ export class Hud {
   private shown = "";
   private tick = -1;
 
-  constructor(seats: readonly Seat[], text: Text, lang: Lang) {
+  constructor({ seats, lang, illustration }: ViewContext, text: Text) {
     this.text = text;
     this.lang = lang;
     this.sides = text.sides.map((side, i) => {
@@ -44,6 +44,8 @@ export class Hud {
       const score = el("strong", "", "0");
       const plus = el("em", "");
       const root = el("div", "cm-plate", seatIcon(id), el("span", "cm-name", name), score, plus);
+      const player = illustration?.(id);
+      if (player) root.prepend(player);
       root.style.setProperty("--c", seatLook(id).color);
       this.plates.set(id, { root, score, plus });
       plates.append(root);

@@ -26,6 +26,7 @@ const DARK = "#1d1620";
 /** One player's ball, the sign above it, and the arrow that shows where "up" goes. */
 export class Ball {
   readonly group = new Group();
+  readonly rider = new Group();
   private readonly ball: Mesh;
   private readonly sign: Mesh;
   private readonly arrow: Mesh;
@@ -55,7 +56,7 @@ export class Ball {
     );
     this.crown = new Mesh(crownShape(), new MeshBasicMaterial({ vertexColors: true, depthTest: false }));
     this.crown.renderOrder = 12;
-    this.group.add(this.ball, this.sign, this.arrow, this.shadow, this.crown);
+    this.group.add(this.rider, this.ball, this.sign, this.arrow, this.shadow, this.crown);
   }
 
   update(
@@ -102,9 +103,15 @@ export class Ball {
     this.sign.position.set(x, 2.05 + view.big * 0.2, z);
     this.sign.quaternion.copy(view.camera);
     this.sign.scale.setScalar(Math.max(0.01, this.shown * (0.62 + view.big * 0.1)));
+    // Keep the rider facing the TV as the ball rolls and sinks. The seat badge stays legible.
+    this.rider.quaternion.copy(view.camera);
+    this.rider.position.copy(this.sign.position);
+    this.rider.translateY(0.56 * this.shown);
+    this.rider.scale.setScalar(this.shown);
     this.crown.visible = view.crowned;
     this.crown.position.set(x, 3.05 + view.big * 0.3 + Math.sin(view.time * 3) * 0.08, z - 0.35);
     this.crown.quaternion.copy(view.camera);
+    if (this.rider.children.length) this.crown.translateY(1.8 * this.shown);
     this.crown.scale.setScalar(Math.max(0.01, this.shown * 0.85));
     this.arrowSize += ((view.arrow ? 1 : 0) - this.arrowSize) * damp(view.arrow ? 14 : 30, dt);
     this.arrow.visible = this.arrowSize > 0.05;

@@ -415,3 +415,7 @@
   animation-duration: 0.01s;
   animation-iteration-count: 1;
 }
+
+canvas.ec-bat {
+  width: 132px;
+}

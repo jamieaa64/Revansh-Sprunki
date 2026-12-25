@@ -26,7 +26,7 @@ class SeaView implements View<State> {
     this.ctx = ctx;
     this.stage = new Stage(ctx.root, ctx.quality);
     this.camera.position.z = 1000;
-    this.hud = new Hud(ctx.seats, texts.in(ctx.lang), ctx.lang);
+    this.hud = new Hud(ctx, texts.in(ctx.lang));
     ctx.root.append(this.hud.root);
     this.stage.renderer.compile(this.sea.scene, this.camera);
     ctx.audio.intensity = 0;
