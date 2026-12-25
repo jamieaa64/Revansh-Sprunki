@@ -107,6 +107,9 @@ export const en = {
   onlyIn: (language: string) => `in ${language}`,
   start: "Start",
   /** On a button with the player's shape. The figure on the TV jumps. */
+  avatar: "Character",
+  originalShape: "Original shape",
+  artCredits: "Art credits",
   jump: "Jump!",
   youAre: (color: string) => `You are ${color}`,
   next: (game: string, host: string) => `${host} starts: ${game}`,

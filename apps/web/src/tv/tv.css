@@ -807,3 +807,8 @@ body {
     animation: none;
   }
 }
+
+.art-credits {
+  pointer-events: auto;
+  color: var(--quiet);
+}

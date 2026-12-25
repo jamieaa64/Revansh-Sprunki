@@ -1894,3 +1894,20 @@ body {
     animation: none;
   }
 }
+
+.avatar-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.avatar-choice select {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 8px 12px;
+  color: var(--on-c);
+  background: var(--c);
+  border: 2px solid;
+}

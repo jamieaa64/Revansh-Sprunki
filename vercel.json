@@ -1,0 +1,27 @@
+{
+  "buildCommand": "pnpm build",
+  "outputDirectory": "apps/web/dist",
+  "regions": ["lhr1"],
+  "functions": { "api/ws.ts": { "maxDuration": 300 } },
+  "rewrites": [
+    { "source": "/ws", "destination": "/api/ws" },
+    { "source": "/play", "destination": "/play.html" },
+    { "source": "/host", "destination": "/host.html" },
+    { "source": "/app", "destination": "/app.html" },
+    { "source": "/app.json", "destination": "/api/info?key=app" },
+    { "source": "/:key(health|address|home|music)", "destination": "/api/info?key=:key" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; connect-src 'self' ws: wss:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; frame-ancestors 'none'; base-uri 'none'"
+        }
+      ]
+    }
+  ]
+}

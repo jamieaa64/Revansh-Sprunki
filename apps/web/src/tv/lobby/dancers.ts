@@ -98,7 +98,7 @@ class Dancer {
     this.flat *= Math.exp(-dt * 9);
     this.turn *= Math.exp(-dt * 6);
     const dancing = this.awake && !calm;
-    if (dancing) group.position.x = seatX(this.seat);
+    group.position.x = seatX(this.seat);
     group.position.y = this.y;
     group.rotation.y = dancing ? this.turn : 0;
     this.figure.pose({ dt, beat, hit, energy, calm, here: this.here, dancing, flying, flat: this.flat });

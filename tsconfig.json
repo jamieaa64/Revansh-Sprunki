@@ -16,5 +16,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["apps", "packages", "games", "tests", "tools"]
+  "include": ["api", "apps", "packages", "games", "tests", "tools"]
 }

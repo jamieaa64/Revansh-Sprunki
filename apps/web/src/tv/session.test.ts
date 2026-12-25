@@ -578,3 +578,25 @@ it("lets people jump in the lobby, and tells the phone when that was on the beat
   tap(1, { do: "hop" });
   expect(hops).toEqual([]);
 });
+
+it("keeps avatar choices on their own seats and lets only the host switch the pack", () => {
+  expect(phone(1)).toMatchObject({ pack: true, avatar: "jevin" });
+  tap(1, { do: "avatar", id: "pinki" });
+  tap(1, { do: "avatar", id: "../unknown" });
+  tap(1, { do: "pack", on: false });
+  expect(phone(0)).toMatchObject({ pack: true, avatar: "oren" });
+  expect(phone(1)).toMatchObject({ pack: true, avatar: "pinki" });
+  seat(1, "Ivo", "off");
+  seat(1, "Ivo");
+  expect(phone(1)).toMatchObject({ avatar: "pinki" });
+  tap(0, { do: "pack", on: false });
+  expect(session.avatarFor(1)).toBe("original");
+  expect(phone(1)).not.toHaveProperty("avatar");
+  tap(0, { do: "pack", on: true });
+  expect(session.avatarFor(1)).toBe("pinki");
+  seat(1, "Ivo", "gone");
+  seat(1, "Ana");
+  expect(session.avatarFor(1)).toBe("jevin");
+  tap(1, { do: "avatar", id: "original" });
+  expect(session.avatarFor(1)).toBe("original");
+});

@@ -29,6 +29,8 @@ export type MenuCommand =
   | { do: "lobby" }
   /** In the lobby, the figure of this player jumps on the TV. */
   | { do: "hop" }
+  | { do: "avatar"; id: string }
+  | { do: "pack"; on: boolean }
   /** Everybody may ask for a game, also for the same one again. The host sees who wants what, and decides. */
   | { do: "wish"; game: string }
   /** The host opens or closes the menu during a match. The match waits meanwhile. */
@@ -114,6 +116,8 @@ export interface OptionRow {
 export type PhoneScreen =
   | {
       on: "lobby";
+      pack: boolean;
+      avatar?: string;
       host: boolean;
       hostName: string;
       games: GameCard[];
@@ -286,6 +290,9 @@ function readMenu(raw: unknown): MenuCommand | null {
     case "lobby":
     case "hop":
       return { do: raw.do };
+    case "avatar":
+      return isKey(raw.id) ? { do: "avatar", id: raw.id } : null;
+    case "pack":
     case "bots":
     case "mute":
     case "filter":

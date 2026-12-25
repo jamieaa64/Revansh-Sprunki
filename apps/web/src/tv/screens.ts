@@ -96,6 +96,15 @@ export class ScreenLayer {
       ...(session.phase === "lobby" || session.phase === "connecting"
         ? []
         : [h("span", { class: "corner-code" }, session.code)]),
+      ...(session.phase === "lobby" && session.pack
+        ? [
+            h(
+              "a",
+              { class: "art-credits", href: "/licenses.txt", target: "_blank", rel: "noopener" },
+              `Sprunki · ${this.text.artCredits}`,
+            ),
+          ]
+        : []),
       h("span", { class: "sound-hint" }, this.text.soundHint),
     );
     this.showPlace();

@@ -31,6 +31,7 @@ import {
   type UpMessage,
 } from "@gamerr/kit";
 import { Direct } from "../shared/direct.ts";
+import party from "../shared/party.json";
 import { Socket } from "../shared/socket.ts";
 import { pages } from "../shared/text/index.ts";
 import { GAMES } from "./games.ts";
@@ -52,6 +53,7 @@ export interface Person {
   ready: boolean;
   /** When the figure in the lobby jumped last, in milliseconds. */
   hopped: number;
+  avatar?: string;
   /** Points over the whole evening. */
   points: number;
   sent: string;
@@ -281,7 +283,27 @@ export class Session {
     }
   }
 
+  pack = true;
+
+  avatarFor(seat: number): string {
+    if (!this.pack) return "original";
+    return this.people[seat]?.avatar ?? party.characters[seat]!.id;
+  }
+
   command(person: Person, m: MenuCommand): void {
+    if (m.do === "avatar" || m.do === "pack") {
+      if (this.phase !== "lobby" || !person.connected || person.seat >= MAX_SEATS) return;
+      if (m.do === "pack") {
+        if (person !== this.host || this.pack === m.on) return;
+        this.pack = m.on;
+      } else {
+        if (!this.pack || this.avatarFor(person.seat) === m.id) return;
+        if (m.id !== "original" && !party.characters.some((c) => c.id === m.id)) return;
+        person.avatar = m.id;
+      }
+      this.onChange();
+      return;
+    }
     if (m.do === "ready") {
       person.ready = true;
       this.onChange();
@@ -839,6 +861,8 @@ export class Session {
     const blocked = this.blocked(lang);
     return {
       on: "lobby",
+      pack: this.pack,
+      ...(this.pack && person.seat < MAX_SEATS ? { avatar: this.avatarFor(person.seat) } : {}),
       host,
       hostName: this.host?.name ?? "",
       games: GAMES.map((game) => this.card(game, lang)),

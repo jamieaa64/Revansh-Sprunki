@@ -9,3 +9,4 @@ local
 playtest-output
 docs/*
 !docs/licenses.md
+apps/web/local

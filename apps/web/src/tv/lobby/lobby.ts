@@ -115,6 +115,7 @@ export class Lobby {
     show.pick(session.game.id, session.game.color);
     show.seat(
       session.people.slice(0, MAX_SEATS).map((p, seat) => p && { color: seatLook(seat).color, connected: p.connected }),
+      Array.from({ length: MAX_SEATS }, (_, seat) => session.avatarFor(seat)),
     );
   }
 

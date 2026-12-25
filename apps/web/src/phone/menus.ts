@@ -15,6 +15,7 @@ import {
 import { badge, h } from "../shared/dom.ts";
 import { howTo } from "../shared/how.ts";
 import { padPicture } from "../shared/pad.ts";
+import party from "../shared/party.json";
 import { phoneLang, text } from "./language.ts";
 import { fillScreen } from "./screen.ts";
 
@@ -271,11 +272,35 @@ function lobby(
       h("span", {}, settingsOpen ? text().settings : s.host ? text().pickGame : own),
       h("button", { class: "small", click: settings }, settingsOpen ? text().done : text().settings),
     ),
+    s.avatar &&
+      !settingsOpen &&
+      h(
+        "label",
+        { class: "avatar-choice" },
+        text().avatar,
+        h(
+          "select",
+          { change: (event) => send({ do: "avatar", id: (event.currentTarget as HTMLSelectElement).value }) },
+          ...[...party.characters, { id: "original", name: text().originalShape }].map(({ id, name }) =>
+            h("option", { value: id, selected: s.avatar === id }, name),
+          ),
+        ),
+      ),
     ...(settingsOpen
       ? [
           h(
             "div",
             { class: "games settings" },
+            s.host &&
+              pick(
+                "Sprunki",
+                s.pack ? "on" : "off",
+                [
+                  ["on", "✓"],
+                  ["off", "✕"],
+                ],
+                (value) => send({ do: "pack", on: value === "on" }),
+              ),
             ...(s.host ? hostSettings(s, send) : []),
             languages(text().phoneLanguage, phoneLang(), setLang),
             ...(s.host ? hostOnly(s, send) : []),

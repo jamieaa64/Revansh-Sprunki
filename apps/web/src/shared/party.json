@@ -1,0 +1,69 @@
+{
+  "id": "sprunki",
+  "characters": [
+    {
+      "id": "oren",
+      "name": "Oren"
+    },
+    {
+      "id": "jevin",
+      "name": "Jevin"
+    },
+    {
+      "id": "simon",
+      "name": "Simon"
+    },
+    {
+      "id": "vineria",
+      "name": "Vineria"
+    },
+    {
+      "id": "pinki",
+      "name": "Pinki"
+    },
+    {
+      "id": "sky",
+      "name": "Sky"
+    },
+    {
+      "id": "durple",
+      "name": "Durple"
+    },
+    {
+      "id": "wenda",
+      "name": "Wenda"
+    },
+    {
+      "id": "raddy",
+      "name": "Raddy"
+    },
+    {
+      "id": "gray",
+      "name": "Gray"
+    },
+    {
+      "id": "clukr",
+      "name": "Clukr"
+    },
+    {
+      "id": "fun-bot",
+      "name": "Fun Bot"
+    },
+    {
+      "id": "brud",
+      "name": "Brud"
+    },
+    {
+      "id": "garnold",
+      "name": "Garnold"
+    },
+    {
+      "id": "owakcx",
+      "name": "OWAKCX"
+    },
+    {
+      "id": "tunner",
+      "name": "Tunner"
+    }
+  ]
+}

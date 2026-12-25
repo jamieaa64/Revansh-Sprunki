@@ -7,8 +7,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "node apps/server/src/main.ts --dev",
-    "build": "vite build apps/web",
+    "dev": "node tools/party/export.mjs && node apps/server/src/main.ts --dev",
+    "build": "node tools/party/export.mjs && vite build apps/web",
     "image": "node tools/image.mjs",
     "release-app": "node tools/release-app.mjs",
     "start": "node apps/server/src/main.ts",
