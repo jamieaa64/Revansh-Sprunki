@@ -192,9 +192,9 @@ export class Show {
   }
 
   /** The picked game changes the light and what stands on the turntable. */
-  pick(game: string, tone: string): void {
+  pick(game: string, tone: string, avatars: readonly string[]): void {
     this.wantedTone.set(tone);
-    void this.hero.show(game);
+    void this.hero.show(game, avatars);
   }
 
   seat(guests: readonly (Guest | null)[], avatars: readonly string[]): void {

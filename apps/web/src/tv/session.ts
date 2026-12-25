@@ -287,7 +287,16 @@ export class Session {
 
   avatarFor(seat: number): string {
     if (!this.pack) return "original";
-    return this.people[seat]?.avatar ?? party.characters[seat]!.id;
+    const chosen = this.people[seat]?.avatar;
+    if (chosen) return chosen;
+    // Keep bots and unclaimed seats distinct from the players' deliberate choices.
+    const taken = new Set(this.people.slice(0, MAX_SEATS).map((p) => p?.avatar));
+    const usual = party.characters[seat]!.id;
+    if (!taken.has(usual)) return usual;
+    const earlier = party.characters
+      .slice(0, seat)
+      .filter(({ id }, i) => !this.people[i]?.avatar && taken.has(id)).length;
+    return party.characters.slice(MAX_SEATS).filter(({ id }) => !taken.has(id))[earlier]?.id ?? usual;
   }
 
   command(person: Person, m: MenuCommand): void {

@@ -1,7 +1,16 @@
 import { damp, type GameEvent, type View, type ViewContext } from "@gamerr/kit";
 import { Ink } from "@gamerr/kit/ink";
 import { Stage } from "@gamerr/kit/stage";
-import { InstancedMesh, type Material, Mesh, PerspectiveCamera, Scene, Texture } from "three";
+import {
+  DirectionalLight,
+  HemisphereLight,
+  InstancedMesh,
+  type Material,
+  Mesh,
+  PerspectiveCamera,
+  Scene,
+  Texture,
+} from "three";
 import { type State, sideOf } from "../sim/index.ts";
 import type { Text } from "../text/en.ts";
 import { texts } from "../text/index.ts";
@@ -28,6 +37,7 @@ class GalleryView implements View<State> {
   private readonly critics = new Map<number, Critic>();
   private readonly hud: Hud;
   private readonly textures: Texture[];
+  private disposed = false;
   private round = -1;
   private time = 0;
   private push = 0;
@@ -52,12 +62,28 @@ class GalleryView implements View<State> {
       ink.group.position.z = 0.04;
       this.frames[i as 0 | 1].group.add(ink.group);
     });
+    // Original critics use matcaps. Optional models have lit materials.
+    const key = new DirectionalLight("#fff1de", 2.6);
+    key.position.set(-4, 6, 12);
+    this.scene.add(key, new HemisphereLight("#ffe5ff", "#9d5573", 1.8));
     const width = Math.min(270, 1728 / ctx.seats.length);
     const spots = new Map(ctx.seats.map(({ id }, i) => [id, 960 + (i - (ctx.seats.length - 1) / 2) * width]));
     for (const [seat, x] of spots) {
       const critic = new Critic(seat, x, matte);
       this.critics.set(seat, critic);
       this.scene.add(critic.group);
+      // Start the match immediately. Slow or missing artwork leaves the critic in place.
+      void ctx
+        .avatar?.(seat)
+        .then((model) => {
+          if (!model) return;
+          if (this.disposed) {
+            model.traverse(disposeMesh);
+            return;
+          }
+          critic.wear(model, ctx.reducedMotion);
+        })
+        .catch(() => {});
     }
     this.hud = new Hud(ctx.seats, spots, width, this.text);
     ctx.root.append(this.hud.root);
@@ -96,14 +122,8 @@ class GalleryView implements View<State> {
 
   dispose(): void {
     this.ctx.audio.play(null);
-    this.scene.traverse((o) => {
-      if (!(o instanceof Mesh)) return;
-      if (o instanceof InstancedMesh) o.dispose();
-      o.geometry.dispose();
-      const material = o.material as Material;
-      for (const value of Object.values(material)) if (value instanceof Texture) value.dispose();
-      material.dispose();
-    });
+    this.disposed = true;
+    this.scene.traverse(disposeMesh);
     for (const texture of this.textures) texture.dispose();
     this.stage.dispose();
     this.hud.root.remove();
@@ -199,5 +219,15 @@ class GalleryView implements View<State> {
       DISTANCE - this.push * 0.5,
     );
     this.camera.lookAt(0, 0, 0);
+  }
+}
+
+function disposeMesh(o: import("three").Object3D) {
+  if (!(o instanceof Mesh)) return;
+  if (o instanceof InstancedMesh) o.dispose();
+  o.geometry.dispose();
+  for (const material of [o.material as Material | Material[]].flat()) {
+    for (const value of Object.values(material)) if (value instanceof Texture) value.dispose();
+    material.dispose();
   }
 }

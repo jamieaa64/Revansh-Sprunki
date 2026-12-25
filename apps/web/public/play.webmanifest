@@ -1,7 +1,7 @@
 {
   "id": "/play",
-  "name": "Revansh controller",
-  "short_name": "Revansh",
+  "name": "Sprunki Revansh controller",
+  "short_name": "Sprunki Revansh",
   "start_url": "/play",
   "scope": "/",
   "display": "fullscreen",

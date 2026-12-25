@@ -17,6 +17,7 @@ import { h } from "../shared/dom.ts";
 import { Socket } from "../shared/socket.ts";
 import type { Text } from "../shared/text/en.ts";
 import wordmark from "../shared/wordmark.svg";
+import { clearPicker } from "./avatars.ts";
 import { Controls } from "./controls.ts";
 import { followRoom, phoneLang, pickedLang, setPhoneLang, text } from "./language.ts";
 import { Link } from "./link.ts";
@@ -196,6 +197,7 @@ function drawCurrent(): void {
   late = touching && current.on !== "game";
   if (late) return;
   const send = (m: MenuCommand) => link.send({ k: "m", m });
+  if (current.on !== "lobby" || !current.avatar) clearPicker();
   matchMenu(cover, current, send, leave);
   turnFor("layout" in current ? current.layout : null);
   if (current.on === "game") {
@@ -227,6 +229,7 @@ function setLang(lang: Lang): void {
 function joinPage(problem?: Problem): void {
   controls.hide();
   matchMenu(cover, null);
+  clearPicker();
   current = null;
   const codeField = h("input", {
     class: "field code-field",
@@ -271,7 +274,7 @@ function joinPage(problem?: Problem): void {
         waitPage();
       },
     },
-    h("img", { class: "join-logo", src: wordmark, alt: "Revansh" }),
+    h("img", { class: "join-logo", src: wordmark, alt: "Sprunki Revansh" }),
     problem && h("p", { class: "problem", role: "alert" }, text().problems[problem]),
     h("label", {}, text().codeOnTv, codeField),
     h("label", {}, text().yourName, nameField),

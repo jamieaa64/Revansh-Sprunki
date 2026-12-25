@@ -112,10 +112,11 @@ export class Lobby {
   private fill(): void {
     const { show, session } = this;
     if (!show) return;
-    show.pick(session.game.id, session.game.color);
+    const avatars = Array.from({ length: MAX_SEATS }, (_, seat) => session.avatarFor(seat));
+    show.pick(session.game.id, session.game.color, avatars);
     show.seat(
       session.people.slice(0, MAX_SEATS).map((p, seat) => p && { color: seatLook(seat).color, connected: p.connected }),
-      Array.from({ length: MAX_SEATS }, (_, seat) => session.avatarFor(seat)),
+      avatars,
     );
   }
 

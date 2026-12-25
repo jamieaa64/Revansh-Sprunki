@@ -1898,16 +1898,213 @@ body {
 .avatar-choice {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 18px;
-  font-weight: 800;
+  gap: 14px;
+  background: var(--ground-2);
+  color: var(--paper);
+  padding: 0 16px 0 0;
+  text-align: left;
+  font-weight: 750;
+  font-size: 14px;
+  line-height: 1.2;
+  min-height: 54px;
+  touch-action: manipulation;
 }
-.avatar-choice select {
-  flex: 1;
+.avatar-choice canvas {
+  width: 76px;
+  height: 68px;
+  object-fit: contain;
+  background: radial-gradient(ellipse at 50% 95%, #a869d9, transparent 83%);
+}
+.avatar-choice canvas[hidden] + span {
+  margin-left: 16px;
+}
+.avatar-choice span {
+  color: var(--quiet);
+}
+.avatar-choice strong {
+  display: block;
+  color: var(--paper);
+  font-size: 22px;
+}
+.avatar-choice b {
+  margin-left: auto;
+  font-size: 36px;
+}
+.avatar-dialog {
+  position: fixed;
+  margin: auto;
+  width: min(100%, 520px);
+  height: min(100%, 920px);
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  color: var(--paper);
+  background: var(--ground);
+  overflow: hidden;
+}
+.avatar-dialog::backdrop {
+  background: #160821cd;
+}
+.avatar-panel {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 12px;
+  height: 100%;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+.avatar-dialog button {
+  cursor: pointer;
+  touch-action: manipulation;
+  font-weight: 850;
+}
+.avatar-dialog button:focus-visible {
+  outline: 3px solid #ffe165;
+  outline-offset: -3px;
+}
+.avatar-heading,
+.avatar-spot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.avatar-heading h1 {
+  font-size: 27px;
+}
+.avatar-done {
+  color: var(--ink);
+  background: var(--signal);
+  min-height: 44px;
+  padding: 0 21px;
+  font-size: 19px;
+  border-radius: 22px;
+}
+.avatar-hero {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 79%, #874aad 0%, #502364 55%, #39164d 92%);
+  border-radius: 22px;
+  text-align: center;
+  padding: 0 12px 12px;
+}
+.avatar-spot {
+  height: clamp(126px, 28vh, 258px);
+}
+.avatar-stage {
+  height: 100%;
   min-width: 0;
-  font: inherit;
-  padding: 8px 12px;
-  color: var(--on-c);
-  background: var(--c);
-  border: 2px solid;
+  position: relative;
+  aspect-ratio: 1;
+  touch-action: none;
+}
+.avatar-stage::before {
+  content: "";
+  position: absolute;
+  inset: 87% 11% 1%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #351344, #793f9a 65%, #d693ff 69%);
+  box-shadow: 0 5px 0 #3b1753;
+}
+.avatar-stage canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.avatar-step {
+  background: var(--ground);
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 38px;
+  line-height: 1;
+  padding: 0 0 5px;
+}
+.avatar-step:active,
+.avatar-done:active {
+  transform: scale(0.93);
+}
+.avatar-hero h2 {
+  margin-top: 9px;
+  font-size: 26px;
+}
+.avatar-grid {
+  align-content: start;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  gap: 8px;
+  touch-action: pan-y;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.avatar-grid button {
+  position: relative;
+  padding: 0 0 6px;
+  min-height: 48px;
+  border-radius: 13px;
+  background: var(--ground-2);
+  font-size: clamp(12px, 3.5vw, 16px);
+  touch-action: pan-y;
+}
+.avatar-tile canvas {
+  display: block;
+  width: 100%;
+  height: clamp(44px, 8.4vh, 80px);
+  object-fit: contain;
+}
+.avatar-grid .avatar-original {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  font-size: 16px;
+}
+.avatar-original svg {
+  width: 30px;
+  height: 30px;
+}
+.avatar-grid button[aria-pressed="true"] {
+  background: #623276;
+  box-shadow: inset 0 0 0 3px #ffbd57;
+}
+.avatar-grid button[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 2px 5px;
+  color: var(--ink);
+  background: #ffbd57;
+  border-radius: 4px 10px;
+}
+.no-preview .avatar-stage,
+.no-preview .avatar-tile canvas {
+  display: none;
+}
+.no-preview .avatar-spot {
+  height: 52px;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .avatar-dialog {
+    width: min(100%, 850px);
+  }
+  .avatar-panel {
+    grid-template: auto minmax(0, 1fr) / 2fr 3fr;
+  }
+  .avatar-heading {
+    grid-column: 1 / -1;
+  }
+  .avatar-hero {
+    align-self: center;
+  }
+  .avatar-spot {
+    height: min(46vh, 190px);
+  }
+  .avatar-choice canvas {
+    height: 50px;
+  }
 }

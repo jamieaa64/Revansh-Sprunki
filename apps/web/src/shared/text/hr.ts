@@ -14,7 +14,7 @@ export const hr: Text = {
   hideBarsSteps: [
     "Dodirni ikonu dijeljenja, kvadrat sa strelicom. U Safariju je možda iza tipke •••.",
     "Dodirni Dodaj na početni zaslon, zatim Dodaj.",
-    "Otvori Revansh s početnog zaslona i upiši kod s TV-a.",
+    "Otvori Sprunki Revansh s početnog zaslona i upiši kod s TV-a.",
   ],
   names: [
     "Komet",
@@ -33,7 +33,7 @@ export const hr: Text = {
   status: {
     reconnecting: "Ponovno spajanje…",
     tvAway: "TV je nestao. Čekamo ga…",
-    tvSilent: "TV ne odgovara kako treba. Zatvori Revansh na TV-u i ponovno ga otvori.",
+    tvSilent: "TV ne odgovara kako treba. Zatvori Sprunki Revansh na TV-u i ponovno ga otvori.",
     full: "Soba je puna. Ulaziš čim se oslobodi mjesto.",
   },
   problems: {
@@ -105,6 +105,8 @@ export const hr: Text = {
   onlyIn: (language) => `jezik: ${language}`,
   start: "Kreni",
   avatar: "Lik",
+  prevAvatar: "Prethodni lik",
+  nextAvatar: "Sljedeći lik",
   originalShape: "Izvorni oblik",
   artCredits: "Autori likova",
   jump: "Skoči!",

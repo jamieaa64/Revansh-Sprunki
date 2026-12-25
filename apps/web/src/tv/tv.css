@@ -127,7 +127,8 @@ body {
 
 .brand {
   align-self: flex-start;
-  height: 96px;
+  margin-top: -30px;
+  height: 126px;
 }
 
 .rating {

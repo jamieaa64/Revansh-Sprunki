@@ -10,7 +10,8 @@ export * from "./quality.ts";
  * things that the match shows. They stand together on y = 0 and face +z. They jump to the music in turns, except for
  * those with `userData.still`. The lobby finds the size that fits, lights them and frees them.
  */
-export type Poster = () => Object3D[];
+/** A poster may export avatarCount to request models for its first seats. */
+export type Poster = (avatars?: readonly (import("three").Group | null)[]) => Object3D[];
 
 export const STAGE_WIDTH = 1920;
 export const STAGE_HEIGHT = 1080;

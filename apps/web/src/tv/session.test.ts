@@ -600,3 +600,16 @@ it("keeps avatar choices on their own seats and lets only the host switch the pa
   tap(1, { do: "avatar", id: "original" });
   expect(session.avatarFor(1)).toBe("original");
 });
+
+it("gives spare seats different models while preserving explicit choices across a game", () => {
+  tap(0, { do: "pick", game: "sketch-off" });
+  tap(1, { do: "avatar", id: "pinki" });
+  tap(0, { do: "avatar", id: "wenda" });
+  const cast = Array.from({ length: 8 }, (_, i) => session.avatarFor(i));
+  expect(new Set(cast).size).toBe(8);
+  play();
+  expect(session.avatarFor(1)).toBe("pinki");
+  tap(1, { do: "avatar", id: "simon" });
+  expect(session.avatarFor(1)).toBe("pinki");
+  expect(session.avatarFor(0)).toBe("wenda");
+});

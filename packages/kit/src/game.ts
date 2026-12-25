@@ -111,6 +111,9 @@ export interface ViewContext {
   audio: import("./audio.ts").Audio;
   quality: import("./stage.ts").Quality;
   reducedMotion: boolean;
+  /** Optional visual for a seat, with feet at y=0, facing +z and fitting a 1.82 unit square.
+   * The view owns the returned meshes. Keep the game's own figure if unavailable. */
+  avatar?(seat: number): Promise<import("three").Group | null>;
 }
 
 export interface View<State> {

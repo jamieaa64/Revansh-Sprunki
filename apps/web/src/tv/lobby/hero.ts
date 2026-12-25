@@ -1,9 +1,10 @@
 import type { Poster } from "@gamerr/kit/stage";
 import { Box3, Group, InstancedMesh, type Material, Mesh, type Object3D, Sprite, Texture, Vector3 } from "three";
+import { loadAvatar, release } from "../../shared/avatars.ts";
 import type { Rhythm } from "./rhythm.ts";
 
 /** Every game brings its own. Only the one of the picked game is loaded. */
-const found = import.meta.glob<{ poster: Poster }>("../../../../../games/[!_]*/poster.ts");
+const found = import.meta.glob<{ poster: Poster; avatarCount?: number }>("../../../../../games/[!_]*/poster.ts");
 const POSTERS = new Map(Object.entries(found).map(([path, load]) => [path.split("/").at(-2) as string, load]));
 
 /** The room on the turntable. */
@@ -21,6 +22,9 @@ interface Shown {
 export class Hero {
   readonly group = new Group();
   private wanted = "";
+  private choices: readonly string[] = [];
+  private count = 0;
+  private ticket = 0;
   private shown: Shown | null = null;
   private next: Shown | null = null;
   /** 0 is gone, 1 is there. */
@@ -34,14 +38,24 @@ export class Hero {
     this.warm = warm;
   }
 
-  async show(game: string): Promise<void> {
-    if (game === this.wanted) return;
+  async show(game: string, avatars: readonly string[]): Promise<void> {
+    const previous = this.choices;
+    this.choices = avatars;
+    if (game === this.wanted && avatars.slice(0, this.count).every((id, i) => id === previous[i])) return;
     this.wanted = game;
+    this.count = 0;
+    const request = ++this.ticket;
     try {
       const file = await POSTERS.get(game)?.();
-      if (this.wanted !== game) return;
+      if (this.ticket !== request) return;
+      this.count = file?.avatarCount ?? 0;
+      const models = await Promise.all(this.choices.slice(0, this.count).map((id) => loadAvatar(id).catch(() => null)));
+      if (this.ticket !== request) {
+        for (const model of models) if (model) release(model);
+        return;
+      }
       if (this.next) free(this.next.root);
-      this.next = file ? build(game, file.poster()) : { game, root: new Group(), actors: [] };
+      this.next = file ? build(game, file.poster(models)) : { game, root: new Group(), actors: [] };
       this.warm(this.next.root);
     } catch (error) {
       // The rest of the lobby does not need it.
@@ -94,6 +108,7 @@ export class Hero {
   }
 
   dispose(): void {
+    this.ticket++;
     this.wanted = "";
     for (const s of [this.shown, this.next]) if (s) free(s.root);
   }

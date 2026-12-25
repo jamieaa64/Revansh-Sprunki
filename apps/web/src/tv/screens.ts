@@ -244,7 +244,7 @@ export class ScreenLayer {
       h(
         "section",
         { class: "poster" },
-        h("img", { class: "brand", src: wordmark, alt: "Revansh" }),
+        h("img", { class: "brand", src: wordmark, alt: "Sprunki Revansh" }),
         this.rating(),
         h("h1", { class: "poster-title" }, this.game.title),
         h("p", { class: "poster-line" }, this.game.tagline),

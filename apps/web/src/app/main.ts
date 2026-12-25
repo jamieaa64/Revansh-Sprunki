@@ -37,7 +37,7 @@ document.body.append(
   h(
     "main",
     {},
-    h("img", { src: wordmark, alt: "Revansh" }),
+    h("img", { src: wordmark, alt: "Sprunki Revansh" }),
     h("h1", {}, words.title),
     ...(app
       ? [

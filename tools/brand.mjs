@@ -40,6 +40,10 @@ function soft(points, r) {
 
 // Letters stand on y = 100 and are 100 high without their stems. Each returns its width and its drawing.
 const letters = {
+  p: (x, fill) => [106, [[fill, `M${x} 0h34v6a50 50 0 1 1 0 88v42H${x}z${circle(x + 55, 50, 19)}`]]],
+  u: (x, fill) => [98, [[fill, `M${x} 0h34v52a15 15 0 0 0 30 0V0h34v51a49 49 0 0 1-98 0z`]]],
+  k: (x, fill) => [104, [[fill, `M${x}-40h34v74L${x + 62} 0h41l-40 46 42 54H${x + 63}l-29-40v40H${x}z`]]],
+  i: (x, fill) => [36, [[fill, `M${x} 0h36v100h-36z${circle(x + 18, -25, 18)}`]]],
   r: (x, fill) => [68, [[fill, `M${x} 0h34v12a42 42 0 0 1 34-13v35a31 31 0 0 0-34 31v35h-34z`]]],
   v: (x, fill) => [112, [[fill, `M${x} 0h37l19 54l19-54h37l-38 100h-36z`]]],
   n: (x, fill) => [98, [[fill, `M${x} 0h34v7a46 46 0 0 1 64 42v51h-34v-46a15 15 0 0 0-30 0v46h-34z`]]],
@@ -76,12 +80,12 @@ const letters = {
 };
 
 /** The name. The v stands between the two rivals, as in "versus". */
-function wordmark(fill) {
+function wordmark(fill, name = NAME) {
   const parts = [];
   let x = 0;
-  for (const letter of NAME) {
+  for (const [i, letter] of [...name].entries()) {
     if (letter === "v") x -= 7;
-    const [width, drawing] = letters[letter](x, fill);
+    const [width, drawing] = letters[letter](x, Array.isArray(fill) ? fill[i] : fill);
     parts.push(...drawing);
     x += width + (letter === "v" ? 0 : 7);
   }
@@ -130,10 +134,9 @@ const mark = [
   [PINK, SOFA],
 ];
 
-const svg = (box, parts, extra = "") =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(" ")}"${extra}><title>${TITLE}</title>${parts
-    .map(([fill, d]) => `<path fill="${fill}" fill-rule="evenodd" d="${d}"/>`)
-    .join("")}</svg>\n`;
+const svg = (box, parts, extra = "", title = TITLE, above = "") =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(" ")}"${extra}><title>${title}</title>${above}${paths(parts)}</svg>\n`;
+const paths = (parts) => parts.map(([fill, d]) => `<path fill="${fill}" fill-rule="evenodd" d="${d}"/>`).join("");
 
 /** An Android vector. `scale` and the shift place the drawing in the picture. */
 function vector(width, height, viewWidth, viewHeight, { scale = 1, x = 0, y = 0 }, parts) {
@@ -169,7 +172,11 @@ async function save(path, content) {
 const light = wordmark(PAPER);
 const [left, top, width, height] = light.box;
 const res = "apps/tv-android/src/main/res";
-await save("apps/web/src/shared/wordmark.svg", svg(light.box, light.parts));
+// The party edition stacks its name above the original lettering on the web.
+const party = wordmark([ORANGE, PINK, YELLOW, MINT, "#62d5ff", "#cb96ff", PAPER], "sprunki");
+const above = `<g transform="translate(${n((width - party.box[2] * 0.68) / 2)} -103) scale(.68)">${paths(party.parts)}</g>`;
+await save("apps/web/src/shared/wordmark.svg", svg([0, -134, width, 234], light.parts, "", "Sprunki Revansh", above));
+if (process.argv.includes("--web-wordmark")) process.exit(0);
 await save(
   "docs/images/logo.svg",
   svg([-60, -100, width + 120, 260], [[GROUND, `M-60-100h${width + 120}v260H-60z`], ...light.parts]),

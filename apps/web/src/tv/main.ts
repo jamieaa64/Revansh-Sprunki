@@ -130,6 +130,12 @@ async function openView(): Promise<void> {
     const made = await files.createView({
       root: gameRoot,
       seats: match.setup.seats,
+      avatar: async (seat) => {
+        const id = session.avatarFor(seat);
+        if (id === "original") return null;
+        const { loadAvatar } = await import("../shared/avatars.ts");
+        return loadAvatar(id);
+      },
       lang: match.setup.lang ?? "en",
       audio,
       quality: savedQuality(match.game.id),

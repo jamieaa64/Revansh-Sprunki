@@ -30,6 +30,10 @@ export type Mood = "watching" | "drawing" | "done";
 export class Critic {
   readonly group = new Group();
   private readonly head = new Group();
+  private readonly body = new Group();
+  private readonly visitor = new Group();
+  private readonly marker = new Group();
+  private quiet = false;
   private readonly pencil = new Group();
   private readonly restX: number;
   private readonly restY: number;
@@ -56,9 +60,10 @@ export class Critic {
       [0.74, -0.55],
       [0.72, -1.7],
     ].map(([x, y]) => new Vector2(x, y));
-    add(this.group, new LatheGeometry(profile.reverse(), 26), color).scale.z = 0.62;
-    add(this.group, new CylinderGeometry(0.15, 0.18, 0.3, 14), SKIN[seat] as string, 0, 0.08);
-    bake(this.group, clay);
+    add(this.body, new LatheGeometry(profile.reverse(), 26), color).scale.z = 0.62;
+    add(this.body, new CylinderGeometry(0.15, 0.18, 0.3, 14), SKIN[seat] as string, 0, 0.08);
+    bake(this.body, clay);
+    this.group.add(this.body);
     const outline = new Shape();
     shapePoints(shape).forEach(([x, y], i) => {
       if (i === 0) outline.moveTo(x, y);
@@ -68,6 +73,12 @@ export class Critic {
     badge.scale.setScalar(0.25);
     badge.position.set(0, -0.45, 0.48);
     this.group.add(badge);
+    const medallion = new Mesh(new CylinderGeometry(0.29, 0.29, 0.05, 32), paint(color));
+    medallion.rotation.x = Math.PI / 2;
+    medallion.position.set(0, -0.45, 0.42);
+    this.marker.add(medallion);
+    this.marker.visible = false;
+    this.group.add(this.marker, this.visitor);
 
     this.head.position.y = 0.44;
     add(this.head, new SphereGeometry(0.34, 24, 18), HAIR[seat] as string).scale.set(1, 1.08, 1);
@@ -142,6 +153,16 @@ export class Critic {
     }
   }
 
+  /** Keep the seat badge and pencil in front, even as the guest turns around. */
+  wear(model: Group, quiet: boolean) {
+    this.quiet = quiet;
+    this.body.visible = this.head.visible = false;
+    this.marker.visible = true;
+    this.visitor.position.y = -0.93;
+    this.visitor.rotation.y = Math.PI;
+    this.visitor.add(model);
+  }
+
   cheer(): void {
     this.hop = 1;
   }
@@ -159,6 +180,13 @@ export class Critic {
     this.group.position.y = this.restY + jump + Math.sin(t * 1.6) * 0.012;
     this.head.rotation.z = Math.sin(t * 0.7) * 0.07 + (mood === "done" ? 0.1 : 0);
     this.head.rotation.y = Math.sin(t * 0.43) * 0.5 + Math.sin(this.shake * 22) * this.shake * 0.7;
+    if (this.visitor.children.length && !this.quiet) {
+      // Turn toward the players on a cheer, then look back at the pictures.
+      const turn = Math.sin(this.hop * Math.PI);
+      this.visitor.rotation.y = Math.PI + this.head.rotation.y * 0.63 + turn * Math.PI;
+      this.visitor.rotation.z = this.head.rotation.z * 0.6;
+      this.visitor.rotation.x = 0.055 + Math.sin(t * 2) * 0.022;
+    }
     // Every artist moves the pencil in the same way, whether they draw or not. It must not give a page away.
     this.raised += ((mood === "drawing" ? 1 : 0) - this.raised) * damp(7, dt);
     this.pencil.visible = this.raised > 0.02;

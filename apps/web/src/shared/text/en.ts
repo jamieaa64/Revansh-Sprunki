@@ -11,7 +11,7 @@ export const en = {
   hideBarsSteps: [
     "Tap Share, the square with an arrow. In Safari it can be behind the ••• button.",
     "Tap Add to Home Screen, then Add.",
-    "Open Revansh from your home screen and type the code on the TV.",
+    "Open Sprunki Revansh from your home screen and type the code on the TV.",
   ],
   /** Suggested to a new player. At most 12 characters each. */
   names: [
@@ -31,7 +31,7 @@ export const en = {
   status: {
     reconnecting: "Reconnecting…",
     tvAway: "The TV is away. Waiting for it…",
-    tvSilent: "The TV does not answer properly. Close Revansh on the TV and open it again.",
+    tvSilent: "The TV does not answer properly. Close Sprunki Revansh on the TV and open it again.",
     full: "The room is full. You join when a seat opens.",
   },
   problems: {
@@ -57,7 +57,7 @@ export const en = {
   moveByTap: "Tap a name to move it",
   twoEach: "Each team needs two players",
   place: (n: number): string => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`,
-  rematch: "Revansh!",
+  rematch: "Sprunki Revansh!",
   hostStartsNext: "The host starts the next one",
   settings: "Settings",
   pickGame: "Pick a game",
@@ -108,6 +108,8 @@ export const en = {
   start: "Start",
   /** On a button with the player's shape. The figure on the TV jumps. */
   avatar: "Character",
+  prevAvatar: "Previous character",
+  nextAvatar: "Next character",
   originalShape: "Original shape",
   artCredits: "Art credits",
   jump: "Jump!",

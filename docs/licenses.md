@@ -1,8 +1,8 @@
 # Party edition · daytime character pack
 
-The optional Sprunki lobby models are based on **Sprunki by NyankoBfLol** (https://nyankobflol.itch.io/). So Far So Good created the music game that inspired Sprunki. Additional modding resources credited to @craftyvision and @IncrediFedor1825. This independent fan project has no endorsement from the original creators.
+The optional Sprunki character models are based on **Sprunki by NyankoBfLol** (https://nyankobflol.itch.io/). So Far So Good created the music game that inspired Sprunki. Additional modding resources credited to @craftyvision and @IncrediFedor1825. This independent fan project has no endorsement from the original creators.
 
-Original 3D art and animation by SprunkiVR contributors. This fork exports selected daytime figures, bakes resting eye colours and adds lobby movement. The contributors’ artwork and these adaptations are shared under Creative Commons Attribution-ShareAlike 2.0 Generic, https://creativecommons.org/licenses/by-sa/2.0/ . Underlying character designs and third-party materials retain their respective rights. The models are separate from the MIT game code. No original recordings are included in the character pack.
+Original 3D art and animation by SprunkiVR contributors. This fork exports selected daytime figures, bakes resting eye colours and adds movements and a waving glove for the lobby and character picker. Bad Sketch also uses these figures as gallery visitors. The contributors’ artwork and these adaptations are shared under Creative Commons Attribution-ShareAlike 2.0 Generic, https://creativecommons.org/licenses/by-sa/2.0/ . Underlying character designs and third-party materials retain their respective rights. The models are separate from the MIT game code. No original recordings are included in the character pack.
 
 Source and full credits: https://github.com/jamieaa64/SprunkiVR/blob/d917dfc0ef87dda902684eb078269b3d5b968b7d/CREDITS.md
 

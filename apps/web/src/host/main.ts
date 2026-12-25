@@ -20,7 +20,7 @@ document.body.append(
   h(
     "main",
     {},
-    h("img", { src: wordmark, alt: "Revansh" }),
+    h("img", { src: wordmark, alt: "Sprunki Revansh" }),
     h("h1", {}, words.title),
     h("p", {}, words.about),
     // A TV is a poor place to follow steps. Shown on wide screens only.
