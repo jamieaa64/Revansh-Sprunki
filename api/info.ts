@@ -6,6 +6,7 @@ export default function info(req: IncomingMessage, res: ServerResponse) {
   if (key === "health") return res.end("ok");
   if (key === "music") return res.writeHead(204).end();
   res.setHeader("content-type", "application/json");
+  if (key === "band") return res.end("true");
   if (key === "address") return res.end(JSON.stringify({ local: null }));
   if (key === "home") return res.end(JSON.stringify({ public: true, homes: [] }));
   return res.end("null");

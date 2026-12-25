@@ -26,7 +26,9 @@ docker run -d --name revansh --restart unless-stopped -p 5173:5173 revansh
 
 ### Optional party music
 
-The party edition runs without an audio folder. All players use a shared 200 BPM clock on the TV. The two 16-beat phrases run for 4.8 seconds each. The picker on a phone previews just the selected performer. Go commits the choice. Closing the picker cancels it.
+The Vercel build runs `node tools/party/vanilla.mjs` after the web build. It copies 38 original Vanilla takes from the pinned SprunkiVR revision and checks every file against `tools/party/vanilla.json`. A missing or mismatched file fails the deployment. See [the audio credits](licenses.md) before redistributing recordings.
+
+The self-hosted edition runs without an audio folder. All players use a shared 200 BPM clock on the TV. The two 16-beat phrases run for 4.8 seconds each. The picker on a phone previews just the selected performer. Go commits the choice. Closing the picker cancels it.
 
 On a trusted home network, you can supply your own authorised daytime recordings. Add these options to the Docker run command before the image name.
 

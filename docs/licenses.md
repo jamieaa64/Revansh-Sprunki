@@ -2,13 +2,16 @@
 
 The optional Sprunki character models are based on **Sprunki by NyankoBfLol** (https://nyankobflol.itch.io/). So Far So Good created the music game that inspired Sprunki. Additional modding resources credited to @craftyvision and @IncrediFedor1825. This independent fan project has no endorsement from the original creators.
 
-Original 3D art and animation by SprunkiVR contributors. This fork exports the daytime Vanilla, visitor and dinosaur models, bakes eye colours and performance clips, and adds gestures, game reactions and podium choreography. The contributors’ artwork and these adaptations are shared under Creative Commons Attribution-ShareAlike 2.0 Generic, https://creativecommons.org/licenses/by-sa/2.0/ . Underlying character designs and third-party materials retain their respective rights. The models are separate from the MIT game code. The public build includes no samples from the Scratch archive. It synthesizes new parts for Vanilla, E and J. The dinosaur music comes from the SprunkiVR contributors’ procedural score (only the Music stem of src/dino-audio.mjs). T-rex plays the Tyrannosaurus part. The optional BAND_DIR feature lets an operator supply their own licensed takes. No licence to redistribute those recordings is implied.
+Original 3D art and animation by SprunkiVR contributors. This fork exports the daytime Vanilla, visitor and dinosaur models, bakes eye colours and performance clips, and adds gestures, game reactions and podium choreography. The contributors’ artwork and these adaptations are shared under Creative Commons Attribution-ShareAlike 2.0 Generic, https://creativecommons.org/licenses/by-sa/2.0/ . Underlying character designs and third-party materials retain their respective rights. The models are separate from the MIT game code.
+The public party site uses both original daytime takes for each of the 19 Vanilla musicians. The 38 WAVs match the supplied Sprunki Scratch archive and are taken unchanged from https://github.com/jamieaa64/SprunkiVR/tree/d917dfc0ef87dda902684eb078269b3d5b968b7d/public/band . Playback trims or pads each phrase to 16 beats and fades the end. The recordings retain their original rights. A blanket redistribution licence for them has not been verified. The MIT code licence and the contributors’ artwork licence do not cover them.
+
+E and J use new synthesized parts. The dinosaur music comes from the SprunkiVR contributors’ procedural score (only the Music stem of src/dino-audio.mjs). T-rex plays the Tyrannosaurus part. The optional BAND_DIR feature lets an operator supply their own licensed takes. No licence to redistribute those recordings is implied.
 
 Build dependency @napi-rs/canvas 0.1.80 (MIT, https://github.com/Brooooooklyn/canvas) renders the original rigs’ procedural faces and displays. Only rendered artwork is sent to players.
 
 Source and full credits: https://github.com/jamieaa64/SprunkiVR/blob/d917dfc0ef87dda902684eb078269b3d5b968b7d/CREDITS.md
 
-The build uses that revision of the GPL-2.0-or-later SprunkiVR model generators locally. The browser receives GLB artwork and rendered instrumental tracks. The generator code remains a build tool.
+The build uses that revision of the GPL-2.0-or-later SprunkiVR model generators locally. The browser receives GLB artwork, Vanilla recordings and rendered instrumental tracks. The generator code remains a build tool.
 
 # Licences of things we did not make
 

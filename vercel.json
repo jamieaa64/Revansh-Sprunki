@@ -1,5 +1,5 @@
 {
-  "buildCommand": "pnpm build",
+  "buildCommand": "pnpm build && node tools/party/vanilla.mjs",
   "outputDirectory": "apps/web/dist",
   "regions": ["lhr1"],
   "functions": { "api/ws.ts": { "maxDuration": 300 } },
