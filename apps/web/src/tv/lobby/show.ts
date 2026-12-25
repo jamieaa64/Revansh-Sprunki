@@ -28,6 +28,7 @@ import {
 } from "three";
 import { Dancers, seatX } from "./dancers.ts";
 import { Hero } from "./hero.ts";
+import { OriginalPack } from "./packs/original.ts";
 import type { Rhythm } from "./rhythm.ts";
 
 /** What the lobby knows about one seat. */
@@ -81,7 +82,7 @@ export class Show {
   private readonly scene = new Scene();
   // Every figure in the front row stands above its name in the page, so this camera never moves.
   private readonly camera = new PerspectiveCamera(30, 16 / 9, 1, 90);
-  private readonly dancers = new Dancers();
+  private readonly dancers = new Dancers(new OriginalPack());
   private readonly hero: Hero;
   private readonly floor: ShaderMaterial;
   private readonly sky: ShaderMaterial;
