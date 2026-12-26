@@ -126,6 +126,7 @@ export type PhoneScreen =
       length: "quick" | "full";
       skill: "easy" | "normal" | "hard";
       muted: boolean;
+      soundLocked?: boolean;
       filter: boolean;
       tvLang: Lang;
       /** Of the picked game. Only for the host. */

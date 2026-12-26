@@ -173,7 +173,10 @@ export const hr: Text = {
     github: "Preuzimanje i upute na GitHubu",
     soon: "Preuzimanje još nije javno. Poveznica će biti ovdje.",
   },
-  soundHint: "Za zvuk pritisni OK na daljinskom",
+  startSound: "Pokreni zvuk",
+  soundPlaying: "Zvuk uključen",
+  soundMuted: "Zvuk isključen",
+  soundHint: "Na televizoru ili računalu odaberi Pokreni zvuk ili pritisni Enter.",
   scan: "Skeniraj i igraj",
   orOpen: (address) => `ili otvori ${address}`,
   unreachable: (port) =>

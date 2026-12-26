@@ -7,6 +7,14 @@ import type { Session } from "../session.ts";
 import { Rhythm } from "./rhythm.ts";
 import type { Show } from "./show.ts";
 
+/** Open with Vanilla drums, bass and bells. Players bring their own parts as they join. */
+export function lobbyMix(players: readonly string[]) {
+  const picks = players.filter((id) => id !== "original");
+  const mix = new Set(["oren", "raddy", "gray", ...picks]);
+  if (mix.size === 3) mix.add("sky");
+  return [...mix];
+}
+
 const ID = "lobby";
 /** When this TV was too slow for the lobby in 3D. */
 const SLOW = "gamerr:lobby-slow";
@@ -50,7 +58,9 @@ export class Lobby {
   update(): void {
     if (this.session.phase === "lobby" && this.session.pack && this.audio.musicOutput) {
       this.band ??= new Band(this.audio.musicOutput);
-      void this.band.play(this.lineup()).catch(() => this.band?.stop());
+      const band = this.band;
+      const players = this.session.players.map((p) => this.session.avatarFor(p.seat));
+      void band.play(lobbyMix(players)).catch(() => band.stop());
     } else {
       this.band?.stop();
       this.band = undefined;

@@ -1,5 +1,6 @@
 import type { Audio, Place } from "@gamerr/kit/audio";
 import { expect, it } from "vitest";
+import { lobbyMix } from "./lobby.ts";
 import { Rhythm } from "./rhythm.ts";
 
 const SONG = { tempo: 400, tracks: [] };
@@ -26,4 +27,17 @@ it("keeps still while the app plays music at an unknown place", () => {
   const rhythm = new Rhythm(hear(null), () => true);
   for (let i = 0; i < 100; i++) rhythm.update(1 / 60);
   expect(rhythm.energy).toBeLessThan(0.01);
+});
+
+it("opens with Vanilla and makes room for the selected parts without duplicating voices", () => {
+  expect(lobbyMix([])).toEqual(["oren", "raddy", "gray", "sky"]);
+  expect(lobbyMix(["oren", "original", "oren"])).toEqual(lobbyMix([]));
+  expect(lobbyMix(["jevin", "pinki", "jevin", "little-rex"])).toEqual([
+    "oren",
+    "raddy",
+    "gray",
+    "jevin",
+    "pinki",
+    "little-rex",
+  ]);
 });

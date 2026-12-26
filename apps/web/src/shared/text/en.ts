@@ -184,7 +184,10 @@ export const en = {
   },
 
   // TV
-  soundHint: "Press OK on the remote for sound",
+  startSound: "Start sound",
+  soundPlaying: "Sound on",
+  soundMuted: "Sound off",
+  soundHint: "Click Start sound on the TV or computer, or press Enter there.",
   scan: "Scan to play",
   orOpen: (address: string) => `or open ${address}`,
   unreachable: (port: string) =>

@@ -85,19 +85,32 @@ function fit(): void {
 addEventListener("resize", fit);
 fit();
 
-const soundOn = () =>
-  audio.unlock().then(
-    () => screens.soundOn(),
-    () => {},
-  );
-for (const type of ["keydown", "pointerdown"]) {
-  addEventListener(type, soundOn);
-  addEventListener(type, () => lobby.cheer());
+// A phone can set the volume preference, but the TV browser needs its own gesture.
+function unlockSound() {
+  if (session.menuOpen) return;
+  void audio.unlock().catch(() => {
+    // The button remains available if the browser declined playback.
+  });
 }
-// The Android TV app allows sound without a key press.
-void soundOn();
+screens.soundButton.addEventListener("click", () => {
+  const mute = screens.soundButton.dataset.state === "on";
+  if (!mute) unlockSound();
+  session.muted = mute;
+  session.onChange();
+  if (!mute) lobby.cheer();
+});
+for (const type of ["keydown", "pointerdown"]) {
+  addEventListener(type, (event) => {
+    if (event.target instanceof Node && screens.soundButton.contains(event.target)) return;
+    if (!audio.running) unlockSound();
+    lobby.cheer();
+  });
+}
+// Android TV can start without a key press.
+unlockSound();
 
 const hush = () => audio.pause(document.hidden || session.menuOpen);
+if (document.hidden) hush();
 document.addEventListener("visibilitychange", hush);
 
 // biome-ignore lint/suspicious/noExplicitAny: the state belongs to whichever game is running.

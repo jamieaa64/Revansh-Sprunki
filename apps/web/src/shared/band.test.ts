@@ -49,7 +49,7 @@ it("shares a start time, deduplicates voices and cancels stale previews", async 
   const context = {
     ...ctx,
     currentTime: 4,
-    createGain: () => ({ connect: vi.fn(), gain: { setTargetAtTime: vi.fn() } }),
+    createGain: () => ({ connect: vi.fn(), gain: { setTargetAtTime: vi.fn(), cancelScheduledValues: vi.fn() } }),
     createBufferSource: () => ({ connect: vi.fn(), start, stop }),
   };
   const band = new Band({ context } as unknown as AudioNode);
@@ -59,10 +59,20 @@ it("shares a start time, deduplicates voices and cancels stale previews", async 
   expect(start).not.toHaveBeenCalled();
   await band.play(["e", "j", "j", "original"]);
   await band.play(["j", "e"]);
-  expect(start.mock.calls).toEqual([[4.025], [4.025]]);
+  expect(start.mock.calls).toEqual([
+    [4.025, 0],
+    [4.025, 0],
+  ]);
   context.currentTime = 5.025;
   expect(band.seconds).toBeCloseTo(1);
+  const remix = band.play(["j"]);
+  expect(stop).not.toHaveBeenCalled();
+  await remix;
+  expect(start.mock.calls.at(-1)?.[1]).toBeCloseTo(1.025);
+  expect(band.seconds).toBeCloseTo(1);
+  await band.play(["j"], true);
+  expect(start.mock.calls.at(-1)?.[1]).toBe(0);
   band.stop();
-  expect(stop).toHaveBeenCalledTimes(2);
+  expect(stop).toHaveBeenCalledTimes(4);
   expect(band.seconds).toBeNull();
 });

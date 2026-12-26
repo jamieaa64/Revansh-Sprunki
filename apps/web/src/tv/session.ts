@@ -126,6 +126,8 @@ export class Session {
   length: "quick" | "full" = "full";
   skill: Skill = "normal";
   muted = false;
+  /** Browser playback permission is separate from the host’s mute preference. */
+  soundLocked = true;
   /** Rude words are refused in games in which people write. */
   filter = true;
   /** The language of the TV: English, until somebody picks another. It stays the same from the start of a match to its end. */
@@ -880,6 +882,7 @@ export class Session {
       length: this.length,
       skill: this.skill,
       muted: this.muted,
+      ...(host && this.soundLocked && !this.muted ? { soundLocked: true } : {}),
       filter: this.filter,
       tvLang: this.chosenLang ?? this.lang,
       ...(host && this.game.options ? { options: this.optionRows(lang) } : {}),

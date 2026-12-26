@@ -184,10 +184,10 @@ export class Band {
       ),
     ].sort();
     if (!repeat && this.key === ids.join(",")) return;
-    this.stop();
+    if (repeat || !ids.length) this.stop();
     if (!ids.length) return;
     this.key = ids.join(",");
-    const ticket = this.ticket;
+    const ticket = ++this.ticket;
     const ctx = this.output.context;
     const buffers = await Promise.all(
       ids.map((id) => {
@@ -196,19 +196,23 @@ export class Band {
       }),
     );
     if (ticket !== this.ticket) return;
-    while (this.cache.size > 8) this.cache.delete(this.cache.keys().next().value!);
+    while (this.cache.size > Math.max(8, ids.length)) this.cache.delete(this.cache.keys().next().value!);
     const at = ctx.currentTime + 0.025;
-    this.start = at;
+    // Keep playing while a new guest loads, then crossfade at the same point in the two-take loop.
+    this.start ??= at;
+    const offset = (at - this.start) % CYCLE;
+    this.fadeOut(at);
     const bus = ctx.createGain();
     this.volume = bus;
-    bus.gain.value = 0.85 / Math.sqrt(ids.length);
+    bus.gain.value = 0;
+    bus.gain.setTargetAtTime(0.85 / Math.sqrt(ids.length), at, 0.008);
     bus.connect(this.output);
     this.voices = buffers.map((buffer) => {
       const v = ctx.createBufferSource();
       v.buffer = buffer;
       v.loop = true;
       v.connect(bus);
-      v.start(at);
+      v.start(at, offset);
       return v;
     });
   }
@@ -216,11 +220,15 @@ export class Band {
   stop() {
     this.ticket++;
     this.key = "";
-    const now = this.output.context.currentTime;
+    this.start = null;
+    this.fadeOut(this.output.context.currentTime);
+  }
+
+  private fadeOut(now: number) {
+    this.volume?.gain.cancelScheduledValues(now);
     this.volume?.gain.setTargetAtTime(0, now, 0.008);
     for (const v of this.voices) v.stop(now + 0.045);
     this.voices = [];
     this.volume = null;
-    this.start = null;
   }
 }

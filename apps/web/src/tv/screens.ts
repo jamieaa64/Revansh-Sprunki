@@ -20,6 +20,7 @@ export class ScreenLayer {
   private readonly session: Session;
   private readonly audio: Audio;
   private readonly page = h("div", { class: "page" });
+  readonly soundButton = h("button", { class: "tv-sound", type: "button" });
   private readonly corner = h("div", { class: "corner" });
   /** Outside of `page`, which is made anew with every change. A remote would lose the link that it is on. */
   private readonly spot = h("div", { class: "spot" });
@@ -41,7 +42,7 @@ export class ScreenLayer {
   constructor(session: Session, audio: Audio) {
     this.session = session;
     this.audio = audio;
-    this.root.append(backdrop(), this.page, this.spot, this.place, this.corner, this.toast);
+    this.root.append(backdrop(), this.page, this.spot, this.place, this.corner, this.soundButton, this.toast);
     void document.fonts.load("900 40px 'Archivo Variable'").then(() => this.fitTitle());
     if (location.hostname === "localhost" || location.hostname === "127.0.0.1") void this.findAddress();
     void this.findServer();
@@ -61,8 +62,29 @@ export class ScreenLayer {
     return this.session.game.texts.in(this.session.lang);
   }
 
-  soundOn(): void {
-    this.corner.classList.add("sound-on");
+  /** Keep a stable button for keyboard focus, even when phones rebuild the lobby. */
+  private syncSound(): void {
+    const { session, audio, soundButton } = this;
+    if (document.hidden || session.menuOpen) return;
+    session.soundLocked = !audio.running;
+    const state = session.muted ? "muted" : session.soundLocked ? "locked" : "on";
+    const previous = soundButton.dataset.state;
+    if (state === previous && soundButton.lang === session.lang) return;
+    soundButton.lang = session.lang;
+    soundButton.dataset.state = state;
+    soundButton.setAttribute("aria-pressed", String(state === "on"));
+    const label =
+      state === "locked" ? this.text.startSound : state === "muted" ? this.text.soundMuted : this.text.soundPlaying;
+    soundButton.replaceChildren(
+      h("span", { "aria-hidden": "true" }, state === "muted" ? "×" : "♫"),
+      label,
+      ...(state === "locked" ? [h("kbd", {}, "Enter")] : []),
+    );
+    // Give immediate confirmation even while the music files are downloading.
+    if (previous && previous !== "on" && state === "on" && audio.running) {
+      audio.tone({ freq: 523.25, time: 0.13, gain: 0.22 });
+      audio.tone({ freq: 783.99, time: 0.22, delay: 0.1, gain: 0.2 });
+    }
   }
 
   gameStopped(): void {
@@ -105,8 +127,8 @@ export class ScreenLayer {
             ),
           ]
         : []),
-      h("span", { class: "sound-hint" }, this.text.soundHint),
     );
+    this.syncSound();
     this.showPlace();
     const offer = session.phase === "lobby" && !session.people.some(Boolean) ? this.offer() : null;
     // The same line stays in place, and with it the focus of a remote.
@@ -115,6 +137,7 @@ export class ScreenLayer {
   }
 
   tick(dt: number): void {
+    this.syncSound();
     const { session } = this;
     if (session.phase === "countdown") {
       const count = Math.ceil(session.timer);

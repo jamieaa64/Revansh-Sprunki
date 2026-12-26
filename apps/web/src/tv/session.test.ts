@@ -613,3 +613,13 @@ it("gives spare seats different models while preserving explicit choices across 
   expect(session.avatarFor(1)).toBe("pinki");
   expect(session.avatarFor(0)).toBe("wenda");
 });
+
+it("tells the host when the TV still needs a local gesture", () => {
+  expect(phone(0)).toMatchObject({ muted: false, soundLocked: true });
+  expect(phone(1)).not.toHaveProperty("soundLocked");
+  tap(0, { do: "mute", on: true });
+  expect(phone(0)).not.toHaveProperty("soundLocked");
+  tap(0, { do: "mute", on: false });
+  session.soundLocked = false;
+  expect(phone(0)).not.toHaveProperty("soundLocked");
+});

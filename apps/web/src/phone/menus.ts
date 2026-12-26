@@ -341,6 +341,7 @@ function hostSettings(s: Lobby, send: Send): HTMLElement[] {
       ],
       (value) => send({ do: "mute", on: value === "off" }),
     ),
+    ...(s.soundLocked ? [h("p", { class: "hint" }, text().soundHint)] : []),
     pick(
       text().rudeWords,
       s.filter ? "no" : "yes",
